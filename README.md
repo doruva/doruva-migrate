@@ -1,10 +1,12 @@
-# Doruva Migrate
+<p align="center"><a href="https://doruva.com/en/products/wordpress-plugins/doruva-migrate/"><img src=".github/assets/social-preview.png" alt="Doruva Migrate" width="100%"></a></p>
 
-Back up and move WordPress sites in one click. Smart URL and path replacement, chunked uploads of any size, scheduled backups and WP-CLI.
+<h1 align="center"><img src=".github/assets/icon.svg" alt="" width="40" height="40" align="top"> Doruva Migrate</h1>
 
-**Version:** 1.0.4 · **Requires WordPress:** 6.4+ · **Tested up to:** 7.1 · **Requires PHP:** 7.4+ · **License:** GPLv2 or later
+<p align="center">Back up and move WordPress sites in one click. Smart URL and path replacement, chunked uploads of any size, scheduled backups and WP-CLI.</p>
 
-Made by [Doruva](https://doruva.com). Product page: https://doruva.com/en/products/wordpress-plugins/doruva-migrate/
+<p align="center"><a href="https://github.com/doruva/doruva-migrate/releases/latest"><img alt="version 1.0.4" src="https://img.shields.io/badge/version-1.0.4-0e7a57?style=flat-square"></a> <img alt="WordPress 6.4+" src="https://img.shields.io/badge/WordPress-6.4%2B-21759b?style=flat-square"> <img alt="tested up to 7.1" src="https://img.shields.io/badge/tested_up_to-7.1-21759b?style=flat-square"> <img alt="PHP 7.4+" src="https://img.shields.io/badge/PHP-7.4%2B-777bb4?style=flat-square"> <a href="LICENSE"><img alt="license GPLv2+" src="https://img.shields.io/badge/license-GPLv2%2B-0b0f14?style=flat-square"></a></p>
+
+<p align="center"><a href="https://github.com/doruva/doruva-migrate/releases/latest"><b>Download the latest release</b></a> · <a href="https://doruva.com/en/products/wordpress-plugins/doruva-migrate/">Product page</a> · Made by <a href="https://doruva.com">Doruva</a></p>
 
 ## Description
 
@@ -104,11 +106,25 @@ Yes. It is a simple documented, append-only container (see `includes/engine/clas
 
 ## Screenshots
 
-1. Export: one click, with pre-flight server checks.
-2. Import: drop a .doruva archive or pick an existing backup; nothing changes until you confirm.
-3. Backups list with labels, contents, downloads, scheduled backups and the emergency restore script.
-4. Find & Replace with a dry run per table and column.
-5. Settings: scheduled backups, exclusions and performance.
+**Export: one click, with pre-flight server checks.**
+
+<img src=".github/assets/screenshots/screenshot-1.png" alt="Export: one click, with pre-flight server checks." width="100%">
+
+**Import: drop a .doruva archive or pick an existing backup; nothing changes until you confirm.**
+
+<img src=".github/assets/screenshots/screenshot-2.png" alt="Import: drop a .doruva archive or pick an existing backup; nothing changes until you confirm." width="100%">
+
+**Backups list with labels, contents, downloads, scheduled backups and the emergency restore script.**
+
+<img src=".github/assets/screenshots/screenshot-3.png" alt="Backups list with labels, contents, downloads, scheduled backups and the emergency restore script." width="100%">
+
+**Find & Replace with a dry run per table and column.**
+
+<img src=".github/assets/screenshots/screenshot-4.png" alt="Find & Replace with a dry run per table and column." width="100%">
+
+**Settings: scheduled backups, exclusions and performance.**
+
+<img src=".github/assets/screenshots/screenshot-5.png" alt="Settings: scheduled backups, exclusions and performance." width="100%">
 
 ## Changelog
 
@@ -147,9 +163,9 @@ First release.
 
 ## Installation from this repository
 
-1. Download the repository as a ZIP (Code → Download ZIP) or clone it into `wp-content/plugins/doruva-migrate`.
-2. Make sure the folder is named `doruva-migrate`.
-3. Activate the plugin under Plugins in your WordPress admin.
+The easiest way is the ready-to-install ZIP on the [latest release](https://github.com/doruva/doruva-migrate/releases/latest) page: upload it under **Plugins → Add New → Upload Plugin** and activate it.
+
+To use the source instead, clone the repository into `wp-content/plugins/doruva-migrate` (the folder must be named `doruva-migrate`) and activate the plugin.
 
 ## License
 
