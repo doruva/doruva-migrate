@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.bak
+*.orig
+
+# Dependencies and builds
+node_modules/
+vendor/
+/dist/
+*.zip

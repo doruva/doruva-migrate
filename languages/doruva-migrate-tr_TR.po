@@ -1,0 +1,1481 @@
+# Copyright (C) 2026 Doruva
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Doruva Migrate 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doruva-migrate\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Turkish\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-17T04:42:31+00:00\n"
+"PO-Revision-Date: 2026-11-17 08:00+0300\n"
+"Language: tr_TR\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: doruva-migrate\n"
+
+#. Plugin Name of the plugin
+#: doruva-migrate.php
+#: includes/class-admin.php:62
+#: includes/class-admin.php:64
+#: includes/class-admin.php:230
+#: includes/class-admin.php:232
+msgid "Doruva Migrate"
+msgstr "Doruva Taşıma"
+
+#. Plugin URI of the plugin
+#: doruva-migrate.php
+msgid "https://doruva.com/en/products/wordpress-plugins/doruva-migrate/"
+msgstr "https://doruva.com/urunler/wordpress-eklentileri/doruva-migrate/"
+
+#. Description of the plugin
+#: doruva-migrate.php
+msgid "Backup and one-click migration for WordPress. Export the whole site into a single streamable archive, import it anywhere and let the smart URL and path replacement do the rest."
+msgstr "WordPress için yedekleme ve tek tıkla taşıma. Tüm siteyi tek bir akış arşivine aktarın, istediğiniz yere içe aktarın; akıllı URL ve yol değiştirme gerisini halleder."
+
+#. Author of the plugin
+#: doruva-migrate.php
+msgid "Doruva"
+msgstr "Doruva"
+
+#. Author URI of the plugin
+#: doruva-migrate.php
+msgid "https://doruva.com"
+msgstr "https://doruva.com"
+
+#: includes/class-admin.php:45
+msgid "Export"
+msgstr "Dışa aktar"
+
+#: includes/class-admin.php:46
+#: includes/class-admin.php:616
+msgid "Import"
+msgstr "İçe aktar"
+
+#: includes/class-admin.php:47
+#: includes/class-admin.php:482
+msgid "Backups"
+msgstr "Yedekler"
+
+#: includes/class-admin.php:48
+#: includes/class-admin.php:522
+msgid "Find & Replace"
+msgstr "Bul ve Değiştir"
+
+#: includes/class-admin.php:49
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: includes/class-admin.php:50
+msgid "Help"
+msgstr "Yardım"
+
+#: includes/class-admin.php:75
+msgid "Export / Import"
+msgstr "Dışa / İçe aktar"
+
+#: includes/class-admin.php:183
+msgid "Sorry, you are not allowed to download backups."
+msgstr "Üzgünüz, yedekleri indirme yetkiniz yok."
+
+#: includes/class-admin.php:188
+#: includes/class-rest.php:331
+#: includes/class-rest.php:366
+#: includes/class-rest.php:386
+msgid "Backup not found."
+msgstr "Yedek bulunamadı."
+
+#: includes/class-admin.php:200
+msgid "Sorry, you are not allowed to do that."
+msgstr "Üzgünüz, bunu yapma yetkiniz yok."
+
+#: includes/class-admin.php:205
+msgid "This download link has expired. Generate a new restore script."
+msgstr "Bu indirme bağlantısının süresi doldu. Yeni bir geri yükleme betiği oluşturun."
+
+#: includes/class-admin.php:233
+msgid "Doruva Migrate sections"
+msgstr "Doruva Taşıma bölümleri"
+
+#: includes/class-admin.php:247
+msgid "Doruva Migrate 1.0 does not support multisite networks yet."
+msgstr "Doruva Taşıma 1.0 henüz çoklu site (multisite) ağlarını desteklemiyor."
+
+#: includes/class-admin.php:300
+msgid "Preparing"
+msgstr "Hazırlanıyor"
+
+#: includes/class-admin.php:301
+msgid "Scanning files"
+msgstr "Dosyalar taranıyor"
+
+#: includes/class-admin.php:302
+msgid "Exporting database"
+msgstr "Veritabanı dışa aktarılıyor"
+
+#: includes/class-admin.php:303
+msgid "Archiving files"
+msgstr "Dosyalar arşivleniyor"
+
+#: includes/class-admin.php:304
+msgid "Finishing"
+msgstr "Tamamlanıyor"
+
+#: includes/class-admin.php:307
+msgid "Uploading"
+msgstr "Yükleniyor"
+
+#: includes/class-admin.php:308
+msgid "Verifying archive"
+msgstr "Arşiv doğrulanıyor"
+
+#: includes/class-admin.php:309
+msgid "Restoring files"
+msgstr "Dosyalar geri yükleniyor"
+
+#: includes/class-admin.php:310
+msgid "Importing database"
+msgstr "Veritabanı içe aktarılıyor"
+
+#: includes/class-admin.php:311
+msgid "Replacing URLs & paths"
+msgstr "URL ve yollar değiştiriliyor"
+
+#: includes/class-admin.php:312
+msgid "Preparing tables"
+msgstr "Tablolar hazırlanıyor"
+
+#: includes/class-admin.php:313
+msgid "Activating new database"
+msgstr "Yeni veritabanı etkinleştiriliyor"
+
+#: includes/class-admin.php:314
+msgid "Permalinks & caches"
+msgstr "Kalıcı bağlantılar ve önbellek"
+
+#: includes/class-admin.php:317
+msgid "Scanning tables"
+msgstr "Tablolar taranıyor"
+
+#: includes/class-admin.php:330
+#: includes/class-admin.php:463
+msgid "Cancel"
+msgstr "İptal"
+
+#: includes/class-admin.php:343
+#: includes/class-admin.php:395
+#: assets/js/admin.js:787
+msgid "Export site"
+msgstr "Siteyi dışa aktar"
+
+#: includes/class-admin.php:344
+msgid "Database, media, themes and plugins in one .doruva file — ready to move or keep as a backup."
+msgstr "Veritabanı, ortam, temalar ve eklentiler tek bir .doruva dosyasında — taşımaya ya da yedek olarak saklamaya hazır."
+
+#: includes/class-admin.php:348
+msgid "Import site"
+msgstr "Siteyi içe aktar"
+
+#: includes/class-admin.php:349
+msgid "Upload an archive. URLs, paths and the table prefix are adapted to this site automatically."
+msgstr "Bir arşiv yükleyin. URL'ler, yollar ve tablo öneki bu siteye otomatik olarak uyarlanır."
+
+#: includes/class-admin.php:355
+msgid "What to include"
+msgstr "Neler dahil edilsin"
+
+#: includes/class-admin.php:356
+msgid "Everything is included by default. Your backup folder, caches, .git and node_modules are always skipped."
+msgstr "Varsayılan olarak her şey dahildir. Yedek klasörünüz, önbellekler, .git ve node_modules her zaman atlanır."
+
+#: includes/class-admin.php:359
+#: includes/class-admin.php:564
+msgid "Skip media library"
+msgstr "Ortam kütüphanesini atla"
+
+#: includes/class-admin.php:359
+msgid "wp-content/uploads"
+msgstr "wp-content/uploads"
+
+#: includes/class-admin.php:360
+msgid "Skip all themes"
+msgstr "Tüm temaları atla"
+
+#: includes/class-admin.php:361
+msgid "Skip inactive themes"
+msgstr "Etkin olmayan temaları atla"
+
+#: includes/class-admin.php:362
+msgid "Skip all plugins"
+msgstr "Tüm eklentileri atla"
+
+#: includes/class-admin.php:363
+msgid "Skip inactive plugins"
+msgstr "Etkin olmayan eklentileri atla"
+
+#: includes/class-admin.php:364
+#: includes/class-admin.php:567
+msgid "Skip spam comments"
+msgstr "İstenmeyen yorumları atla"
+
+#: includes/class-admin.php:365
+#: includes/class-admin.php:568
+msgid "Skip post revisions"
+msgstr "Yazı revizyonlarını atla"
+
+#: includes/class-admin.php:366
+msgid "Skip cache folders"
+msgstr "Önbellek klasörlerini atla"
+
+#: includes/class-admin.php:367
+msgid "Files only (no database)"
+msgstr "Yalnızca dosyalar (veritabanı yok)"
+
+#: includes/class-admin.php:368
+msgid "Database only"
+msgstr "Yalnızca veritabanı"
+
+#: includes/class-admin.php:372
+msgid "Advanced options"
+msgstr "Gelişmiş seçenekler"
+
+#: includes/class-admin.php:374
+msgid "Exclude paths"
+msgstr "Hariç tutulacak yollar"
+
+#: includes/class-admin.php:376
+msgid "One per line, relative to wp-content. Wildcards (*) are allowed; a plain name matches any file or folder with that name."
+msgstr "Her satıra bir tane, wp-content'e göre. Joker karakter (*) kullanılabilir; yalın bir ad, o ada sahip tüm dosya ve klasörlerle eşleşir."
+
+#: includes/class-admin.php:379
+msgid "Find & replace in the exported database"
+msgstr "Dışa aktarılan veritabanında bul ve değiştir"
+
+#: includes/class-admin.php:381
+msgid "Add replacement"
+msgstr "Değiştirme ekle"
+
+#: includes/class-admin.php:382
+msgid "Only the archive is changed, never this site. Not needed for normal migrations: URLs are replaced automatically on import."
+msgstr "Yalnızca arşiv değişir, bu site asla değişmez. Normal taşımalarda gerekmez: URL'ler içe aktarmada otomatik değiştirilir."
+
+#: includes/class-admin.php:385
+msgid "Password protect (AES-256)"
+msgstr "Parola ile koru (AES-256)"
+
+#: includes/class-admin.php:386
+msgid "Leave empty for no encryption"
+msgstr "Şifreleme istemiyorsanız boş bırakın"
+
+#: includes/class-admin.php:386
+msgid "OpenSSL is not available on this server"
+msgstr "Bu sunucuda OpenSSL yok"
+
+#: includes/class-admin.php:387
+msgid "The password cannot be recovered. Without it the archive cannot be imported."
+msgstr "Parola kurtarılamaz. Parola olmadan arşiv içe aktarılamaz."
+
+#: includes/class-admin.php:390
+#: assets/js/admin.js:835
+msgid "Label"
+msgstr "Etiket"
+
+#: includes/class-admin.php:391
+msgid "e.g. Before redesign"
+msgstr "ör. Yeniden tasarım öncesi"
+
+#: includes/class-admin.php:399
+msgid "Pre-flight check"
+msgstr "Ön kontrol"
+
+#: includes/class-admin.php:416
+msgid "Import a site"
+msgstr "Site içe aktar"
+
+#: includes/class-admin.php:417
+msgid "Choose a .doruva archive. Nothing changes until you review the details and confirm."
+msgstr "Bir .doruva arşivi seçin. Ayrıntıları inceleyip onaylayana kadar hiçbir şey değişmez."
+
+#: includes/class-admin.php:420
+msgid "Drop your .doruva file here"
+msgstr ".doruva dosyanızı buraya bırakın"
+
+#: includes/class-admin.php:421
+msgid "or click to browse — any size, uploaded in small chunks"
+msgstr "ya da göz atmak için tıklayın — her boyut, küçük parçalar halinde yüklenir"
+
+#: includes/class-admin.php:428
+msgid "Cancel upload"
+msgstr "Yüklemeyi iptal et"
+
+#: includes/class-admin.php:430
+msgid "or"
+msgstr "veya"
+
+#: includes/class-admin.php:433
+msgid "Use an existing backup"
+msgstr "Mevcut bir yedeği kullan"
+
+#: includes/class-admin.php:435
+msgid "Select a backup…"
+msgstr "Bir yedek seçin…"
+
+#: includes/class-admin.php:443
+msgid "Import from URL"
+msgstr "URL'den içe aktar"
+
+#: includes/class-admin.php:446
+#: assets/js/admin.js:827
+msgid "Download"
+msgstr "İndir"
+
+#: includes/class-admin.php:458
+msgid "Overwrite this site?"
+msgstr "Bu sitenin üzerine yazılsın mı?"
+
+#: includes/class-admin.php:459
+msgid "The database of this site will be replaced and files from the archive will overwrite existing ones. This cannot be undone without a backup."
+msgstr "Bu sitenin veritabanı değiştirilecek ve arşivdeki dosyalar mevcut dosyaların üzerine yazılacak. Yedek olmadan geri alınamaz."
+
+#: includes/class-admin.php:461
+msgid "I understand and I have a backup of this site (or do not need one)."
+msgstr "Anladım; bu sitenin yedeği bende var (ya da gerekmiyor)."
+
+#: includes/class-admin.php:464
+msgid "Yes, import now"
+msgstr "Evet, şimdi içe aktar"
+
+#: includes/class-admin.php:483
+msgid "Create backup"
+msgstr "Yedek oluştur"
+
+#. translators: %s: folder
+#: includes/class-admin.php:486
+#, php-format
+msgid "Stored on this server in wp-content/%s (protected from direct access)."
+msgstr "Bu sunucuda wp-content/%s klasöründe saklanır (doğrudan erişime karşı korumalı)."
+
+#: includes/class-admin.php:490
+#: includes/class-admin.php:574
+msgid "Scheduled backups"
+msgstr "Zamanlanmış yedekler"
+
+#: includes/class-admin.php:492
+msgid "Automatic backups are off."
+msgstr "Otomatik yedekleme kapalı."
+
+#. translators: 1: date, 2: number of backups
+#: includes/class-admin.php:498
+#, php-format
+msgid "Next run: %1$s. Keeping the last %2$d."
+msgstr "Sonraki çalışma: %1$s. Son %2$d yedek tutulur."
+
+#: includes/class-admin.php:502
+msgid "Configure"
+msgstr "Yapılandır"
+
+#: includes/class-admin.php:505
+msgid "Emergency restore script"
+msgstr "Acil durum geri yükleme betiği"
+
+#: includes/class-admin.php:506
+msgid "A standalone installer for when WordPress is gone: upload it with an archive to an empty server, open it in the browser, enter database details and it restores the site and replaces URLs."
+msgstr "WordPress çalışmadığında kullanılacak bağımsız bir kurulum aracı: bir arşivle birlikte boş bir sunucuya yükleyin, tarayıcıda açın, veritabanı bilgilerini girin; siteyi geri yükler ve URL'leri değiştirir."
+
+#: includes/class-admin.php:507
+msgid "Generate restore script"
+msgstr "Geri yükleme betiği oluştur"
+
+#: includes/class-admin.php:523
+msgid "Serialization-safe search and replace in this site's database. Always start with a dry run."
+msgstr "Bu sitenin veritabanında serileştirme güvenli arama ve değiştirme. Her zaman deneme çalıştırmasıyla başlayın."
+
+#: includes/class-admin.php:525
+msgid "Add another pair"
+msgstr "Başka bir çift ekle"
+
+#: includes/class-admin.php:528
+msgid "Smart URL & path mode"
+msgstr "Akıllı URL ve yol modu"
+
+#: includes/class-admin.php:528
+msgid "For URLs also replaces http/https, //, www, JSON-escaped and URL-encoded variants. For paths, both slash styles."
+msgstr "URL'lerde http/https, //, www, JSON kaçışlı ve URL kodlu varyantları da değiştirir. Yollarda her iki eğik çizgi biçimini."
+
+#: includes/class-admin.php:529
+msgid "Case-insensitive"
+msgstr "Büyük/küçük harf duyarsız"
+
+#: includes/class-admin.php:533
+#: assets/js/admin.js:207
+#: assets/js/admin.js:581
+msgid "Tables"
+msgstr "Tablolar"
+
+#: includes/class-admin.php:534
+msgid "Select all"
+msgstr "Tümünü seç"
+
+#: includes/class-admin.php:534
+msgid "Select none"
+msgstr "Hiçbirini seçme"
+
+#: includes/class-admin.php:538
+msgid "Dry run (preview)"
+msgstr "Deneme çalıştırması (önizleme)"
+
+#: includes/class-admin.php:539
+msgid "Replace now"
+msgstr "Şimdi değiştir"
+
+#: includes/class-admin.php:541
+msgid "\"Replace now\" becomes available after a dry run with the same settings."
+msgstr "\"Şimdi değiştir\" aynı ayarlarla bir deneme çalıştırmasından sonra etkinleşir."
+
+#: includes/class-admin.php:544
+msgid "Examples"
+msgstr "Örnekler"
+
+#: includes/class-admin.php:546
+msgid "HTTP → HTTPS"
+msgstr "HTTP → HTTPS"
+
+#: includes/class-admin.php:547
+msgid "Subfolder → root"
+msgstr "Alt klasör → kök"
+
+#: includes/class-admin.php:548
+msgid "Server path"
+msgstr "Sunucu yolu"
+
+#: includes/class-admin.php:550
+msgid "Serialized PHP data is rewritten with correct string lengths. Values that cannot be processed safely are left untouched and counted as skipped."
+msgstr "Serileştirilmiş PHP verisi doğru dize uzunluklarıyla yeniden yazılır. Güvenle işlenemeyen değerlere dokunulmaz ve atlandı olarak sayılır."
+
+#: includes/class-admin.php:565
+msgid "Skip themes"
+msgstr "Temaları atla"
+
+#: includes/class-admin.php:566
+msgid "Skip plugins"
+msgstr "Eklentileri atla"
+
+#: includes/class-admin.php:577
+msgid "Frequency"
+msgstr "Sıklık"
+
+#: includes/class-admin.php:581
+msgid "Off"
+msgstr "Kapalı"
+
+#: includes/class-admin.php:582
+msgid "Daily"
+msgstr "Günlük"
+
+#: includes/class-admin.php:583
+msgid "Weekly"
+msgstr "Haftalık"
+
+#: includes/class-admin.php:584
+msgid "Monthly"
+msgstr "Aylık"
+
+#: includes/class-admin.php:592
+msgid "Time of day"
+msgstr "Saat"
+
+#: includes/class-admin.php:600
+msgid "Keep last"
+msgstr "Son kaç yedek tutulsun"
+
+#: includes/class-admin.php:605
+msgid "Scheduled backups exclude"
+msgstr "Zamanlanmış yedeklerde hariç tut"
+
+#: includes/class-admin.php:613
+msgid "Scheduled backups run through WP-Cron, which needs visitors (or a real cron job calling wp-cron.php) to trigger."
+msgstr "Zamanlanmış yedekler WP-Cron ile çalışır; tetiklenmesi için ziyaretçi (ya da wp-cron.php'yi çağıran gerçek bir cron görevi) gerekir."
+
+#: includes/class-admin.php:618
+msgid "Allow import from a URL"
+msgstr "URL'den içe aktarmaya izin ver"
+
+#: includes/class-admin.php:618
+msgid "Off by default. When on, administrators can download an archive from a public URL directly to this server."
+msgstr "Varsayılan olarak kapalı. Açıkken yöneticiler herkese açık bir URL'deki arşivi doğrudan bu sunucuya indirebilir."
+
+#: includes/class-admin.php:621
+msgid "Performance"
+msgstr "Performans"
+
+#: includes/class-admin.php:623
+msgid "Seconds of work per request"
+msgstr "İstek başına çalışma süresi (saniye)"
+
+#: includes/class-admin.php:625
+msgid "Lower this on hosts with strict timeouts (e.g. 5). Higher values are slightly faster."
+msgstr "Zaman aşımı sıkı olan sunucularda düşürün (ör. 5). Yüksek değerler biraz daha hızlıdır."
+
+#: includes/class-admin.php:628
+msgid "Uninstall"
+msgstr "Kaldırma"
+
+#: includes/class-admin.php:630
+msgid "Delete all backup archives when the plugin is deleted"
+msgstr "Eklenti silindiğinde tüm yedek arşivlerini sil"
+
+#: includes/class-admin.php:630
+msgid "Settings are always removed. Archives are kept unless this is on."
+msgstr "Ayarlar her zaman silinir. Bu seçenek açık değilse arşivler korunur."
+
+#: includes/class-admin.php:632
+msgid "Save settings"
+msgstr "Ayarları kaydet"
+
+#: includes/class-admin.php:647
+msgid "Move a site in four steps"
+msgstr "Dört adımda site taşıyın"
+
+#: includes/class-admin.php:649
+msgid "Export the source site."
+msgstr "Kaynak siteyi dışa aktarın."
+
+#: includes/class-admin.php:649
+msgid "Doruva Migrate > Export > Export site, then download the .doruva file."
+msgstr "Doruva Taşıma > Dışa aktar > Siteyi dışa aktar, ardından .doruva dosyasını indirin."
+
+#: includes/class-admin.php:650
+msgid "Install WordPress on the destination"
+msgstr "Hedefe WordPress kurun"
+
+#: includes/class-admin.php:650
+msgid "and activate Doruva Migrate there."
+msgstr "ve orada Doruva Taşıma'yı etkinleştirin."
+
+#: includes/class-admin.php:651
+msgid "Import the archive."
+msgstr "Arşivi içe aktarın."
+
+#: includes/class-admin.php:651
+msgid "Review the URL mapping and confirm. Uploads of any size work."
+msgstr "URL eşleştirmesini inceleyip onaylayın. Her boyutta yükleme çalışır."
+
+#: includes/class-admin.php:652
+msgid "Log in with the source site's credentials."
+msgstr "Kaynak sitenin kullanıcı bilgileriyle giriş yapın."
+
+#: includes/class-admin.php:652
+msgid "Users come from the archive, so your old password applies."
+msgstr "Kullanıcılar arşivden gelir, bu yüzden eski parolanız geçerlidir."
+
+#: includes/class-admin.php:656
+msgid "What is replaced automatically"
+msgstr "Otomatik olarak neler değiştirilir"
+
+#: includes/class-admin.php:658
+msgid "Site and home URL in every variant: http/https, with or without www, protocol-relative //, JSON-escaped (Elementor, blocks), URL-encoded and double-encoded."
+msgstr "Site ve ana sayfa URL'si her varyantıyla: http/https, www'li ya da www'siz, protokolsüz //, JSON kaçışlı (Elementor, bloklar), URL kodlu ve çift kodlu."
+
+#: includes/class-admin.php:659
+msgid "Absolute server paths (ABSPATH, wp-content, uploads) with forward and back slashes."
+msgstr "Mutlak sunucu yolları (ABSPATH, wp-content, uploads), düz ve ters eğik çizgilerle."
+
+#: includes/class-admin.php:660
+msgid "Serialized PHP data is rewritten with correct string lengths; objects are never instantiated."
+msgstr "Serileştirilmiş PHP verisi doğru dize uzunluklarıyla yeniden yazılır; nesneler asla oluşturulmaz."
+
+#: includes/class-admin.php:661
+msgid "Table prefix including user roles and user capabilities keys."
+msgstr "Kullanıcı rolleri ve yetki anahtarları dahil tablo öneki."
+
+#: includes/class-admin.php:662
+msgid "Not changed: base64 encoded data and root-relative links (e.g. \"/old-subfolder/page\")."
+msgstr "Değiştirilmeyenler: base64 kodlu veriler ve köke göre bağlantılar (ör. \"/eski-klasor/sayfa\")."
+
+#: includes/class-admin.php:666
+msgid "WP-CLI"
+msgstr "WP-CLI"
+
+#: includes/class-admin.php:673
+msgid "Frequently asked"
+msgstr "Sık sorulanlar"
+
+#: includes/class-admin.php:674
+msgid "I was logged out after the import"
+msgstr "İçe aktarmadan sonra oturumum kapandı"
+
+#: includes/class-admin.php:674
+msgid "That is expected: the user table now comes from the archive. Log in with a username and password of the source site."
+msgstr "Bu beklenen bir durumdur: kullanıcı tablosu artık arşivden gelir. Kaynak sitenin bir kullanıcı adı ve parolasıyla giriş yapın."
+
+#: includes/class-admin.php:675
+msgid "Links return 404 after the import"
+msgstr "İçe aktarmadan sonra bağlantılar 404 veriyor"
+
+#: includes/class-admin.php:675
+msgid "Permalinks are regenerated automatically. On nginx make sure the server configuration passes requests to index.php. Visiting Settings > Permalinks and saving once also helps."
+msgstr "Kalıcı bağlantılar otomatik yeniden oluşturulur. nginx kullanıyorsanız sunucu yapılandırmasının istekleri index.php'ye ilettiğinden emin olun. Ayarlar > Kalıcı bağlantılar sayfasında bir kez kaydetmek de yardımcı olur."
+
+#: includes/class-admin.php:676
+msgid "Does it support multisite?"
+msgstr "Çoklu site destekleniyor mu?"
+
+#: includes/class-admin.php:676
+msgid "Not in version 1.0. Multisite networks are refused with a clear message."
+msgstr "1.0 sürümünde hayır. Çoklu site ağları açık bir mesajla reddedilir."
+
+#: includes/class-admin.php:677
+msgid "Can I move between MySQL and SQLite?"
+msgstr "MySQL ile SQLite arasında taşıyabilir miyim?"
+
+#: includes/class-admin.php:677
+msgid "Yes, for WordPress core tables and typical plugin tables. The dump uses MySQL syntax which the SQLite Database Integration plugin translates. Check plugin specific tables after such a move."
+msgstr "Evet; WordPress çekirdek tabloları ve tipik eklenti tabloları için. Döküm MySQL sözdizimini kullanır, SQLite Database Integration eklentisi bunu çevirir. Böyle bir taşımadan sonra eklentiye özel tabloları kontrol edin."
+
+#: includes/class-admin.php:681
+msgid "System information"
+msgstr "Sistem bilgileri"
+
+#: includes/class-admin.php:683
+msgid "Site URL"
+msgstr "Site URL'si"
+
+#: includes/class-admin.php:684
+msgid "Home URL"
+msgstr "Ana sayfa URL'si"
+
+#: includes/class-admin.php:685
+#: assets/js/admin.js:582
+msgid "WordPress"
+msgstr "WordPress"
+
+#: includes/class-admin.php:686
+#: assets/js/admin.js:585
+msgid "Table prefix"
+msgstr "Tablo öneki"
+
+#: includes/class-download-job.php:29
+msgid "Import from URL is disabled. Enable it in Doruva Migrate > Settings."
+msgstr "URL'den içe aktarma kapalı. Doruva Taşıma > Ayarlar bölümünden açın."
+
+#: includes/class-download-job.php:33
+msgid "Enter a valid public http(s) URL."
+msgstr "Geçerli, herkese açık bir http(s) URL'si girin."
+
+#. translators: %d: HTTP status code
+#: includes/class-download-job.php:84
+#, php-format
+msgid "Download failed with HTTP status %d."
+msgstr "İndirme HTTP %d durum koduyla başarısız oldu."
+
+#: includes/class-download-job.php:125
+msgid "Could not move the downloaded archive."
+msgstr "İndirilen arşiv taşınamadı."
+
+#: includes/class-download-job.php:150
+msgid "Download cancelled."
+msgstr "İndirme iptal edildi."
+
+#: includes/class-export-job.php:103
+msgid "Multisite networks are not supported by Doruva Migrate 1.0."
+msgstr "Çoklu site ağları Doruva Taşıma 1.0 tarafından desteklenmiyor."
+
+#: includes/class-export-job.php:107
+msgid "Encryption needs the OpenSSL PHP extension, which is not available on this server."
+msgstr "Şifreleme için OpenSSL PHP eklentisi gerekir; bu sunucuda yok."
+
+#. translators: %s: folder
+#: includes/class-export-job.php:355
+#, php-format
+msgid "Folder could not be read and was skipped: %s"
+msgstr "Klasör okunamadı ve atlandı: %s"
+
+#: includes/class-export-job.php:605
+msgid "The finished archive could not be moved into the backups folder."
+msgstr "Tamamlanan arşiv yedek klasörüne taşınamadı."
+
+#: includes/class-export-job.php:659
+msgid "Export cancelled. The partial archive was deleted."
+msgstr "Dışa aktarma iptal edildi. Yarım kalan arşiv silindi."
+
+#: includes/class-import-job.php:51
+msgid "This archive comes from a multisite network. Multisite is not supported by Doruva Migrate 1.0."
+msgstr "Bu arşiv bir çoklu site ağından geliyor. Çoklu site Doruva Taşıma 1.0'da desteklenmiyor."
+
+#: includes/class-import-job.php:54
+msgid "This site is part of a multisite network. Multisite is not supported by Doruva Migrate 1.0."
+msgstr "Bu site bir çoklu site ağının parçası. Çoklu site Doruva Taşıma 1.0'da desteklenmiyor."
+
+#: includes/class-import-job.php:57
+msgid "The archive is encrypted but the OpenSSL PHP extension is not available here."
+msgstr "Arşiv şifreli ancak bu sunucuda OpenSSL PHP eklentisi yok."
+
+#. translators: 1: source WordPress version, 2: this site's version
+#: includes/class-import-job.php:61
+#, php-format
+msgid "The archive was made with WordPress %1$s but this site runs %2$s. Update WordPress here first for best results."
+msgstr "Arşiv WordPress %1$s ile oluşturuldu, bu site ise %2$s çalıştırıyor. En iyi sonuç için önce buradaki WordPress'i güncelleyin."
+
+#. translators: 1: source PHP version, 2: this server's PHP version
+#: includes/class-import-job.php:65
+#, php-format
+msgid "The source site ran PHP %1$s, this server runs PHP %2$s. Some plugins or themes may need the newer version."
+msgstr "Kaynak site PHP %1$s, bu sunucu PHP %2$s kullanıyor. Bazı eklenti veya temalar yeni sürüme ihtiyaç duyabilir."
+
+#. translators: 1: source database engine, 2: target database engine
+#: includes/class-import-job.php:69
+#, php-format
+msgid "The source database is %1$s and this site uses %2$s. Cross-engine imports are supported for standard WordPress tables; check plugin specific tables after the import."
+msgstr "Kaynak veritabanı %1$s, bu site ise %2$s kullanıyor. Motorlar arası aktarım standart WordPress tabloları için desteklenir; içe aktarmadan sonra eklentiye özel tabloları kontrol edin."
+
+#. translators: 1: source prefix, 2: target prefix
+#: includes/class-import-job.php:73
+#, php-format
+msgid "Table prefix will be converted from %1$s to %2$s."
+msgstr "Tablo öneki %1$s yerine %2$s olarak dönüştürülecek."
+
+#. translators: %s: theme folder
+#: includes/class-import-job.php:77
+#, php-format
+msgid "The archive does not contain themes and the active theme \"%s\" is not installed here."
+msgstr "Arşiv tema içermiyor ve etkin tema \"%s\" burada kurulu değil."
+
+#. translators: 1: needed size, 2: free size
+#: includes/class-import-job.php:83
+#, php-format
+msgid "Low disk space: about %1$s is needed but only %2$s is free."
+msgstr "Disk alanı az: yaklaşık %1$s gerekiyor ancak yalnızca %2$s boş."
+
+#: includes/class-import-job.php:126
+msgid "The password is not correct."
+msgstr "Parola doğru değil."
+
+#: includes/class-import-job.php:191
+msgid "The archive file is no longer available."
+msgstr "Arşiv dosyası artık mevcut değil."
+
+#: includes/class-import-job.php:236
+msgid "Nothing was changed on this site."
+msgstr "Bu sitede hiçbir şey değiştirilmedi."
+
+#: includes/class-import-job.php:239
+msgid "The database of this site was not changed."
+msgstr "Bu sitenin veritabanı değiştirilmedi."
+
+#: includes/class-import-job.php:281
+msgid "The archive ended unexpectedly. It is truncated or corrupted."
+msgstr "Arşiv beklenmedik şekilde sona erdi. Eksik ya da bozuk."
+
+#: includes/class-import-job.php:310
+msgid "The archive checksum does not match. The file is corrupted or was modified. Nothing was changed on this site."
+msgstr "Arşivin sağlama toplamı uyuşmuyor. Dosya bozuk ya da değiştirilmiş. Bu sitede hiçbir şey değiştirilmedi."
+
+#: includes/class-import-job.php:405
+msgid "The archive ended unexpectedly."
+msgstr "Arşiv beklenmedik şekilde sona erdi."
+
+#. translators: %s: file name
+#: includes/class-import-job.php:436
+#, php-format
+msgid "The drop-in %s from the source was not restored; this server keeps its own."
+msgstr "Kaynaktaki %s drop-in dosyası geri yüklenmedi; bu sunucu kendi dosyasını korur."
+
+#. translators: %s: file path
+#: includes/class-import-job.php:446
+#, php-format
+msgid "Could not write %s"
+msgstr "%s yazılamadı"
+
+#: includes/class-import-job.php:456
+msgid "Could not write a file. The disk may be full."
+msgstr "Bir dosya yazılamadı. Disk dolu olabilir."
+
+#: includes/class-import-job.php:596
+msgid "The archive database does not contain the WordPress core tables (options, users, usermeta). Nothing was changed in the database."
+msgstr "Arşivdeki veritabanı WordPress çekirdek tablolarını (options, users, usermeta) içermiyor. Veritabanında hiçbir şey değiştirilmedi."
+
+#: includes/class-import-job.php:702
+msgid "The database was upgraded to this WordPress version."
+msgstr "Veritabanı bu WordPress sürümüne yükseltildi."
+
+#: includes/class-import-job.php:718
+msgid "This server runs nginx: make sure the site configuration contains \"try_files $uri $uri/ /index.php?$args;\" so pretty permalinks work."
+msgstr "Bu sunucu nginx kullanıyor: kalıcı bağlantıların çalışması için site yapılandırmasında \"try_files $uri $uri/ /index.php?$args;\" satırı olduğundan emin olun."
+
+#: includes/class-import-job.php:720
+msgid "Apache mod_rewrite was not detected. Re-save Settings > Permalinks if links return 404."
+msgstr "Apache mod_rewrite algılanmadı. Bağlantılar 404 verirse Ayarlar > Kalıcı bağlantılar sayfasını yeniden kaydedin."
+
+#: includes/class-import-job.php:724
+msgid ".htaccess is not writable. Copy the rewrite rules from Settings > Permalinks."
+msgstr ".htaccess yazılabilir değil. Yeniden yazma kurallarını Ayarlar > Kalıcı bağlantılar sayfasından kopyalayın."
+
+#: includes/class-import-job.php:732
+msgid "Elementor CSS cache was regenerated."
+msgstr "Elementor CSS önbelleği yeniden oluşturuldu."
+
+#. translators: %d: number of files
+#: includes/class-import-job.php:817
+#, php-format
+msgid "Import cancelled. The database was not changed. %d files had already been restored and were kept."
+msgstr "İçe aktarma iptal edildi. Veritabanı değiştirilmedi. Önceden geri yüklenen %d dosya korundu."
+
+#: includes/class-import-job.php:818
+msgid "Import cancelled. Nothing was changed on this site."
+msgstr "İçe aktarma iptal edildi. Bu sitede hiçbir şey değiştirilmedi."
+
+#: includes/class-preflight.php:82
+msgid "PHP version"
+msgstr "PHP sürümü"
+
+#: includes/class-preflight.php:88
+msgid "64-bit PHP"
+msgstr "64 bit PHP"
+
+#: includes/class-preflight.php:89
+#: includes/class-preflight.php:149
+msgid "Yes"
+msgstr "Evet"
+
+#: includes/class-preflight.php:89
+#: includes/class-preflight.php:149
+msgid "No"
+msgstr "Hayır"
+
+#: includes/class-preflight.php:91
+msgid "Archives larger than 2 GB need 64-bit PHP."
+msgstr "2 GB'den büyük arşivler 64 bit PHP gerektirir."
+
+#: includes/class-preflight.php:96
+msgid "Memory limit"
+msgstr "Bellek sınırı"
+
+#: includes/class-preflight.php:99
+msgid "Doruva Migrate works in 1 MB blocks; 64 MB is plenty."
+msgstr "Doruva Taşıma 1 MB'lık bloklarla çalışır; 64 MB fazlasıyla yeterlidir."
+
+#: includes/class-preflight.php:104
+msgid "Max execution time"
+msgstr "Azami çalışma süresi"
+
+#: includes/class-preflight.php:105
+msgid "Unlimited"
+msgstr "Sınırsız"
+
+#. translators: %d: seconds
+#: includes/class-preflight.php:108
+#, php-format
+msgid "Work runs in steps of %d seconds, so short limits are fine."
+msgstr "İşlem %d saniyelik adımlarla yürür, bu yüzden kısa sınırlar sorun olmaz."
+
+#: includes/class-preflight.php:112
+msgid "Upload limit"
+msgstr "Yükleme sınırı"
+
+#. translators: %s: chunk size
+#: includes/class-preflight.php:116
+#, php-format
+msgid "Not a problem: archives are uploaded in %s chunks."
+msgstr "Sorun değil: arşivler %s'lik parçalar halinde yüklenir."
+
+#: includes/class-preflight.php:120
+msgid "Compression (zlib)"
+msgstr "Sıkıştırma (zlib)"
+
+#: includes/class-preflight.php:121
+#: includes/class-preflight.php:127
+#: includes/class-preflight.php:134
+msgid "Available"
+msgstr "Mevcut"
+
+#: includes/class-preflight.php:121
+#: includes/class-preflight.php:127
+#: includes/class-preflight.php:134
+msgid "Missing"
+msgstr "Yok"
+
+#: includes/class-preflight.php:126
+msgid "ZipArchive"
+msgstr "ZipArchive"
+
+#: includes/class-preflight.php:129
+msgid "Not required: archives use their own streaming format. Only the emergency restore script uses it to unpack WordPress core."
+msgstr "Gerekli değil: arşivler kendi akış biçimini kullanır. Yalnızca acil durum geri yükleme betiği WordPress çekirdeğini açmak için kullanır."
+
+#: includes/class-preflight.php:133
+msgid "Encryption (OpenSSL)"
+msgstr "Şifreleme (OpenSSL)"
+
+#: includes/class-preflight.php:136
+msgid "Password protected archives are not available."
+msgstr "Parola korumalı arşivler kullanılamaz."
+
+#: includes/class-preflight.php:141
+msgid "Backup folder writable"
+msgstr "Yedek klasörü yazılabilir"
+
+#: includes/class-preflight.php:148
+msgid "wp-content writable"
+msgstr "wp-content yazılabilir"
+
+#: includes/class-preflight.php:151
+msgid "Imports need to write themes, plugins and uploads."
+msgstr "İçe aktarma temaları, eklentileri ve yüklemeleri yazabilmelidir."
+
+#: includes/class-preflight.php:155
+#: assets/js/admin.js:570
+#: assets/js/admin.js:584
+msgid "Database"
+msgstr "Veritabanı"
+
+#: includes/class-preflight.php:161
+msgid "Estimated archive size"
+msgstr "Tahmini arşiv boyutu"
+
+#. translators: 1: size, 2: number of files
+#: includes/class-preflight.php:163
+#, php-format
+msgid "~%1$s (%2$s files)"
+msgstr "~%1$s (%2$s dosya)"
+
+#: includes/class-preflight.php:168
+msgid "Free disk space"
+msgstr "Boş disk alanı"
+
+#: includes/class-preflight.php:169
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
+#: includes/class-preflight.php:171
+msgid "Not enough space for a full export. Exclude media or free up space."
+msgstr "Tam dışa aktarma için yeterli alan yok. Ortamı hariç tutun ya da yer açın."
+
+#: includes/class-preflight.php:176
+msgid "Multisite"
+msgstr "Çoklu site"
+
+#: includes/class-preflight.php:177
+msgid "Not supported"
+msgstr "Desteklenmiyor"
+
+#: includes/class-replace-job.php:67
+msgid "Enter at least one search value that differs from its replacement."
+msgstr "Yerine geçecek değerden farklı en az bir arama değeri girin."
+
+#: includes/class-replace-job.php:73
+msgid "Select at least one table."
+msgstr "En az bir tablo seçin."
+
+#: includes/class-rest.php:265
+#: includes/class-rest.php:279
+#: includes/class-rest.php:294
+msgid "Job not found."
+msgstr "İş bulunamadı."
+
+#: includes/class-rest.php:297
+msgid "This job can no longer be cancelled: the new database is already active. Let it finish."
+msgstr "Bu iş artık iptal edilemez: yeni veritabanı zaten etkin. Tamamlanmasını bekleyin."
+
+#: includes/class-rest.php:352
+msgid "Backup not found or could not be deleted."
+msgstr "Yedek bulunamadı ya da silinemedi."
+
+#: includes/class-rest.php:389
+msgid "Please confirm that this site will be overwritten."
+msgstr "Lütfen bu sitenin üzerine yazılacağını onaylayın."
+
+#: includes/class-restore-script.php:49
+msgid "The restore script template is missing."
+msgstr "Geri yükleme betiği şablonu eksik."
+
+#: includes/class-restore-script.php:55
+msgid "The restore script template is invalid."
+msgstr "Geri yükleme betiği şablonu geçersiz."
+
+#: includes/class-restore-script.php:81
+msgid "Could not write the restore script."
+msgstr "Geri yükleme betiği yazılamadı."
+
+#: includes/class-runner.php:52
+msgid "Unknown job type."
+msgstr "Bilinmeyen iş türü."
+
+#: includes/class-runner.php:99
+msgid "Cancelled. Changes made before cancelling are kept."
+msgstr "İptal edildi. İptalden önce yapılan değişiklikler korunur."
+
+#: includes/class-scheduler.php:39
+msgid "Once a month (Doruva Migrate)"
+msgstr "Ayda bir (Doruva Taşıma)"
+
+#: includes/class-scheduler.php:79
+msgid "Scheduled backup"
+msgstr "Zamanlanmış yedek"
+
+#: includes/class-storage.php:349
+msgid "This server"
+msgstr "Bu sunucu"
+
+#: includes/class-uploader.php:44
+#: assets/js/admin.js:500
+msgid "Please choose a .doruva archive created by Doruva Migrate."
+msgstr "Lütfen Doruva Taşıma ile oluşturulmuş bir .doruva arşivi seçin."
+
+#: includes/class-uploader.php:48
+msgid "The file is too small to be a valid archive."
+msgstr "Dosya geçerli bir arşiv olamayacak kadar küçük."
+
+#: includes/class-download-job.php:71
+#: includes/class-uploader.php:52
+msgid "There is not enough free disk space for this upload."
+msgstr "Bu yükleme için yeterli boş disk alanı yok."
+
+#: includes/class-uploader.php:78
+#: includes/class-uploader.php:82
+#: includes/class-uploader.php:86
+msgid "Unknown upload."
+msgstr "Bilinmeyen yükleme."
+
+#. translators: 1: expected offset, 2: received offset
+#: includes/class-uploader.php:110
+#, php-format
+msgid "Upload out of sync (expected byte %1$d, got %2$d)."
+msgstr "Yükleme senkronize değil (beklenen bayt %1$d, gelen %2$d)."
+
+#: includes/class-uploader.php:113
+msgid "The upload is larger than announced."
+msgstr "Yükleme bildirilenden büyük."
+
+#: includes/class-uploader.php:117
+msgid "Could not write the uploaded chunk. The disk may be full."
+msgstr "Yüklenen parça yazılamadı. Disk dolu olabilir."
+
+#: includes/class-uploader.php:135
+msgid "The upload is incomplete."
+msgstr "Yükleme eksik."
+
+#: includes/class-uploader.php:152
+msgid "Could not store the uploaded archive."
+msgstr "Yüklenen arşiv saklanamadı."
+
+#: assets/js/admin.js:61
+#, js-format
+msgid "%ds"
+msgstr "%d sn"
+
+#: assets/js/admin.js:63
+#, js-format
+msgid "%1$dm %2$ds"
+msgstr "%1$d dk %2$d sn"
+
+#: assets/js/admin.js:64
+#, js-format
+msgid "%1$dh %2$dm"
+msgstr "%1$d sa %2$d dk"
+
+#: assets/js/admin.js:120
+#, js-format
+msgid "Server error (HTTP %d). Check the PHP error log; the step will be retried."
+msgstr "Sunucu hatası (HTTP %d). PHP hata günlüğünü kontrol edin; adım yeniden denenecek."
+
+#: assets/js/admin.js:156
+msgid "Exporting your site"
+msgstr "Siteniz dışa aktarılıyor"
+
+#: assets/js/admin.js:157
+msgid "Importing site"
+msgstr "Site içe aktarılıyor"
+
+#: assets/js/admin.js:158
+msgid "Searching the database"
+msgstr "Veritabanında aranıyor"
+
+#: assets/js/admin.js:205
+#: assets/js/admin.js:580
+msgid "Files"
+msgstr "Dosyalar"
+
+#: assets/js/admin.js:206
+#: assets/js/admin.js:579
+msgid "Archive size"
+msgstr "Arşiv boyutu"
+
+#: assets/js/admin.js:209
+msgid "Files restored"
+msgstr "Geri yüklenen dosyalar"
+
+#: assets/js/admin.js:210
+msgid "SQL statements"
+msgstr "SQL ifadeleri"
+
+#: assets/js/admin.js:211
+#: assets/js/admin.js:761
+msgid "Replacements"
+msgstr "Değiştirmeler"
+
+#: assets/js/admin.js:213
+msgid "Rows scanned"
+msgstr "Taranan satırlar"
+
+#: assets/js/admin.js:214
+msgid "Matches"
+msgstr "Eşleşmeler"
+
+#: assets/js/admin.js:216
+msgid "Elapsed"
+msgstr "Geçen süre"
+
+#: assets/js/admin.js:218
+msgid "Remaining"
+msgstr "Kalan"
+
+#: assets/js/admin.js:226
+#, js-format
+msgid "Table: %s"
+msgstr "Tablo: %s"
+
+#: assets/js/admin.js:258
+msgid "Cancel this task?"
+msgstr "Bu işlem iptal edilsin mi?"
+
+#: assets/js/admin.js:261
+msgid "Cancelling…"
+msgstr "İptal ediliyor…"
+
+#: assets/js/admin.js:297
+#, js-format
+msgid "Connection problem, retrying (%d)…"
+msgstr "Bağlantı sorunu, yeniden deneniyor (%d)…"
+
+#: assets/js/admin.js:310
+msgid "Find, e.g. http://old-site.test"
+msgstr "Bul, ör. http://eski-site.test"
+
+#: assets/js/admin.js:310
+msgid "Find"
+msgstr "Bul"
+
+#: assets/js/admin.js:312
+msgid "Replace with"
+msgstr "Şununla değiştir"
+
+#: assets/js/admin.js:313
+msgid "Remove"
+msgstr "Kaldır"
+
+#: assets/js/admin.js:351
+msgid "Some checks failed. The export may not complete; see the hints above."
+msgstr "Bazı kontroller başarısız oldu. Dışa aktarma tamamlanmayabilir; yukarıdaki ipuçlarına bakın."
+
+#: assets/js/admin.js:407
+msgid "The export failed."
+msgstr "Dışa aktarma başarısız oldu."
+
+#: assets/js/admin.js:454
+msgid "Export complete"
+msgstr "Dışa aktarma tamamlandı"
+
+#: assets/js/admin.js:455
+#, js-format
+msgid "%1$s · %2$s files · %3$s tables · %4$s"
+msgstr "%1$s · %2$s dosya · %3$s tablo · %4$s"
+
+#: assets/js/admin.js:460
+msgid "Download archive"
+msgstr "Arşivi indir"
+
+#: assets/js/admin.js:461
+msgid "Go to backups"
+msgstr "Yedeklere git"
+
+#: assets/js/admin.js:512
+msgid "Upload cancelled."
+msgstr "Yükleme iptal edildi."
+
+#: assets/js/admin.js:514
+msgid "Validating archive…"
+msgstr "Arşiv doğrulanıyor…"
+
+#: assets/js/admin.js:523
+#, js-format
+msgid "%1$s of %2$s · %3$s/s · ~%4$s left"
+msgstr "%1$s / %2$s · %3$s/sn · ~%4$s kaldı"
+
+#: assets/js/admin.js:562
+msgid "Review before importing"
+msgstr "İçe aktarmadan önce inceleyin"
+
+#: assets/js/admin.js:564
+msgid "From"
+msgstr "Kaynak"
+
+#: assets/js/admin.js:566
+msgid "To this site"
+msgstr "Bu siteye"
+
+#: assets/js/admin.js:570
+#: assets/js/admin.js:808
+msgid "Media"
+msgstr "Ortam"
+
+#: assets/js/admin.js:570
+#: assets/js/admin.js:809
+msgid "Themes"
+msgstr "Temalar"
+
+#: assets/js/admin.js:570
+#: assets/js/admin.js:810
+msgid "Plugins"
+msgstr "Eklentiler"
+
+#: assets/js/admin.js:573
+msgid "Encrypted"
+msgstr "Şifreli"
+
+#: assets/js/admin.js:578
+msgid "Created"
+msgstr "Oluşturulma"
+
+#: assets/js/admin.js:583
+msgid "PHP"
+msgstr "PHP"
+
+#: assets/js/admin.js:592
+msgid "Will be replaced automatically (all variants)"
+msgstr "Otomatik olarak değiştirilecek (tüm varyantlar)"
+
+#: assets/js/admin.js:600
+msgid "Archive password"
+msgstr "Arşiv parolası"
+
+#: assets/js/admin.js:603
+msgid "Advanced"
+msgstr "Gelişmiş"
+
+#: assets/js/admin.js:604
+msgid "Continue when single rows fail to import (not recommended)"
+msgstr "Tek tek satırlar içe aktarılamazsa devam et (önerilmez)"
+
+#: assets/js/admin.js:606
+msgid "Import this archive"
+msgstr "Bu arşivi içe aktar"
+
+#: assets/js/admin.js:619
+#, js-format
+msgid "Target: %s"
+msgstr "Hedef: %s"
+
+#: assets/js/admin.js:654
+msgid "The import failed."
+msgstr "İçe aktarma başarısız oldu."
+
+#: assets/js/admin.js:668
+msgid "Start over"
+msgstr "Baştan başla"
+
+#: assets/js/admin.js:678
+#, js-format
+msgid "%1$s → %2$s, %3$s replacements in %4$s tables"
+msgstr "%1$s → %2$s, %4$s tabloda %3$s değiştirme"
+
+#: assets/js/admin.js:679
+#, js-format
+msgid "%1$s replacements in %2$s tables"
+msgstr "%2$s tabloda %1$s değiştirme"
+
+#: assets/js/admin.js:681
+msgid "Site imported successfully"
+msgstr "Site başarıyla içe aktarıldı"
+
+#: assets/js/admin.js:683
+#, js-format
+msgid "%1$s files restored · %2$s tables imported · %3$s"
+msgstr "%1$s dosya geri yüklendi · %2$s tablo içe aktarıldı · %3$s"
+
+#: assets/js/admin.js:687
+msgid "Log in again"
+msgstr "Yeniden giriş yapın"
+
+#: assets/js/admin.js:688
+msgid "You were logged out because the user accounts now come from the imported site. Use a username and password of the SOURCE site."
+msgstr "Kullanıcı hesapları artık içe aktarılan siteden geldiği için oturumunuz kapandı. KAYNAK sitenin bir kullanıcı adı ve parolasını kullanın."
+
+#: assets/js/admin.js:690
+msgid "Log in"
+msgstr "Giriş yap"
+
+#: assets/js/admin.js:691
+#: assets/js/admin.js:695
+msgid "View site"
+msgstr "Siteyi görüntüle"
+
+#: assets/js/admin.js:700
+msgid "What was replaced"
+msgstr "Neler değiştirildi"
+
+#: assets/js/admin.js:706
+#, js-format
+msgid "%d values could not be processed safely (custom serialized objects) and were left unchanged."
+msgstr "%d değer güvenle işlenemedi (özel serileştirilmiş nesneler) ve değiştirilmeden bırakıldı."
+
+#: assets/js/admin.js:707
+#, js-format
+msgid "%d files could not be written. Check folder permissions."
+msgstr "%d dosya yazılamadı. Klasör izinlerini kontrol edin."
+
+#: assets/js/admin.js:759
+msgid "Replacements per table and column"
+msgstr "Tablo ve sütun başına değiştirmeler"
+
+#: assets/js/admin.js:761
+msgid "Table"
+msgstr "Tablo"
+
+#: assets/js/admin.js:761
+msgid "Column"
+msgstr "Sütun"
+
+#: assets/js/admin.js:785
+msgid "No backups yet"
+msgstr "Henüz yedek yok"
+
+#: assets/js/admin.js:786
+msgid "Create your first backup from the Export screen. It will appear here."
+msgstr "İlk yedeğinizi Dışa aktar ekranından oluşturun. Burada görünecektir."
+
+#: assets/js/admin.js:795
+msgid "Backup"
+msgstr "Yedek"
+
+#: assets/js/admin.js:796
+msgid "Contents"
+msgstr "İçerik"
+
+#: assets/js/admin.js:797
+msgid "Size"
+msgstr "Boyut"
+
+#: assets/js/admin.js:798
+msgid "Actions"
+msgstr "İşlemler"
+
+#: assets/js/admin.js:807
+msgid "DB"
+msgstr "VT"
+
+#: assets/js/admin.js:811
+msgid "Scheduled"
+msgstr "Zamanlanmış"
+
+#: assets/js/admin.js:811
+msgid "Uploaded"
+msgstr "Yüklendi"
+
+#: assets/js/admin.js:811
+msgid "Manual"
+msgstr "Elle"
+
+#: assets/js/admin.js:822
+msgid "Invalid archive"
+msgstr "Geçersiz arşiv"
+
+#: assets/js/admin.js:828
+msgid "Restore"
+msgstr "Geri yükle"
+
+#: assets/js/admin.js:829
+msgid "Rename"
+msgstr "Yeniden adlandır"
+
+#: assets/js/admin.js:830
+msgid "Delete"
+msgstr "Sil"
+
+#: assets/js/admin.js:836
+msgid "Save"
+msgstr "Kaydet"
+
+#: assets/js/admin.js:848
+#, js-format
+msgid "Delete %s permanently? This cannot be undone."
+msgstr "%s kalıcı olarak silinsin mi? Bu işlem geri alınamaz."
+
+#: assets/js/admin.js:863
+msgid "One-time password"
+msgstr "Tek kullanımlık parola"
+
+#: assets/js/admin.js:865
+msgid "One-time password (shown only once)"
+msgstr "Tek kullanımlık parola (yalnızca bir kez gösterilir)"
+
+#: assets/js/admin.js:866
+msgid "Copy"
+msgstr "Kopyala"
+
+#: assets/js/admin.js:868
+#, js-format
+msgid "Download %s"
+msgstr "%s dosyasını indir"
+
+#: assets/js/admin.js:870
+msgid "Upload the script and a .doruva archive to the empty web root of the new server."
+msgstr "Betiği ve bir .doruva arşivini yeni sunucunun boş web köküne yükleyin."
+
+#: assets/js/admin.js:871
+msgid "Open the script in the browser and enter the password above."
+msgstr "Betiği tarayıcıda açın ve yukarıdaki parolayı girin."
+
+#: assets/js/admin.js:872
+msgid "Enter the database details; the script restores everything and deletes itself."
+msgstr "Veritabanı bilgilerini girin; betik her şeyi geri yükler ve kendini siler."
+
+#: assets/js/admin.js:896
+#, js-format
+msgid "(%1$d of %2$d selected)"
+msgstr "(%2$d tablodan %1$d seçili)"
+
+#: assets/js/admin.js:930
+msgid "Replace now? This changes the database immediately. Make sure you have a backup."
+msgstr "Şimdi değiştirilsin mi? Veritabanı hemen değişir. Yedeğiniz olduğundan emin olun."
+
+#: assets/js/admin.js:936
+msgid "Dry run: counting matches"
+msgstr "Deneme çalıştırması: eşleşmeler sayılıyor"
+
+#: assets/js/admin.js:936
+msgid "Replacing"
+msgstr "Değiştiriliyor"
+
+#: assets/js/admin.js:947
+msgid "Dry run result"
+msgstr "Deneme çalıştırması sonucu"
+
+#: assets/js/admin.js:947
+msgid "Replacement finished"
+msgstr "Değiştirme tamamlandı"
+
+#: assets/js/admin.js:948
+#, js-format
+msgid "%1$s matches in %2$s rows across %3$s tables would be replaced."
+msgstr "%3$s tablodaki %2$s satırda %1$s eşleşme değiştirilecek."
+
+#: assets/js/admin.js:948
+#, js-format
+msgid "%1$s replacements in %2$s rows across %3$s tables."
+msgstr "%3$s tablodaki %2$s satırda %1$s değiştirme yapıldı."
+
+#: assets/js/admin.js:949
+#, js-format
+msgid "%1$s rows scanned · %2$s search variants"
+msgstr "%1$s satır tarandı · %2$s arama varyantı"
+
+#: assets/js/admin.js:950
+#, js-format
+msgid "%d values could not be processed safely and are left unchanged."
+msgstr "%d değer güvenle işlenemedi ve değiştirilmeden bırakıldı."
+
+#: includes/class-import-job.php:290
+msgid "The archive contains an unsafe file path and was rejected."
+msgstr "Arşiv güvenli olmayan bir dosya yolu içeriyor ve reddedildi."
