@@ -186,6 +186,15 @@ class Rest {
 		);
 		register_rest_route(
 			self::NS,
+			'/import-check',
+			array(
+				'methods'             => 'DELETE',
+				'callback'            => array( $this, 'import_check_dismiss' ),
+				'permission_callback' => $admin,
+			)
+		);
+		register_rest_route(
+			self::NS,
 			'/restore-script',
 			array(
 				'methods'             => 'POST',
@@ -507,6 +516,16 @@ class Rest {
 			return self::error( $e->getMessage() );
 		}
 		return rest_ensure_response( array_merge( $job->to_public(), array( 'key' => $job->data['key'] ) ) );
+	}
+
+	/**
+	 * DELETE /import-check: forget the result of the check after the last import.
+	 *
+	 * @return \WP_REST_Response
+	 */
+	public function import_check_dismiss() {
+		Import_Job::clear_check();
+		return rest_ensure_response( array( 'ok' => true ) );
 	}
 
 	/**

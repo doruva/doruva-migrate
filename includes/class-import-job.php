@@ -533,10 +533,105 @@ class Import_Job {
 		if ( $done ) {
 			$tables = $job->data['importer']['tables'];
 			$labels = array_flip( $tables );
+			self::recover_source_urls( $job, $tables );
 			$job->data['replace'] = Table_Replacer::initial_state( array_values( $tables ), false, $labels );
 			$job->data['stage']   = 'replace';
 		}
 		$job->save();
+	}
+
+	/**
+	 * Add the home / siteurl stored in the imported database to the source addresses.
+	 *
+	 * Archives made by 1.0.4 and earlier only know the address returned by
+	 * get_option(), which is the WP_HOME constant when one is defined. The
+	 * content was written with the stored value, so it is read from the
+	 * imported options table before the replacement starts.
+	 *
+	 * @param Job   $job    Job.
+	 * @param array $tables Map of final table name => temporary table name.
+	 */
+	private static function recover_source_urls( Job $job, array $tables ) {
+		$opt = $job->data['target']['table_prefix'] . 'options';
+		if ( ! isset( $tables[ $opt ] ) ) {
+			return;
+		}
+		list( $source, $added ) = Url_Audit::recover_source( new Wpdb_Adapter(), $tables[ $opt ], (array) $job->data['source'] );
+		$job->data['source'] = $source;
+		foreach ( $added as $url ) {
+			/* translators: %s: URL */
+			$job->data['warnings'][] = sprintf( __( 'The imported database was written for %s. That address is replaced as well.', 'doruva-migrate' ), $url );
+		}
+	}
+
+	/**
+	 * Count what is left of the old addresses and look for unknown hosts.
+	 *
+	 * @param Job $job Job.
+	 * @return array leftovers, suggestions, remaining (total rows).
+	 */
+	public static function check( Job $job ) {
+		global $wpdb;
+		$db        = new Wpdb_Adapter();
+		$from      = Environment::plan_keys( $job->data['source'] );
+		$to        = Environment::plan_keys( $job->data['target'] );
+		$leftovers = Url_Audit::leftovers( $db, $wpdb->prefix, Replace_Plan::leftover_roots( $from, $to ) );
+		$known     = array( $to['home'], $to['siteurl'], $from['home'], $from['siteurl'], $from['home_db'], $from['siteurl_db'] );
+		$known     = array_merge( $known, $from['source_urls'] );
+		$remaining = 0;
+		foreach ( $leftovers as $l ) {
+			$remaining += $l['total'];
+		}
+		return array(
+			'leftovers'   => $leftovers,
+			'suggestions' => Url_Audit::suggest_hosts( $db, $wpdb->posts, array_filter( $known ) ),
+			'remaining'   => $remaining,
+			'home'        => untrailingslashit( $to['home'] ),
+		);
+	}
+
+	/**
+	 * File that keeps the last check. It lives in the protected backup folder,
+	 * not in the database, so the old addresses it lists are not left behind
+	 * in the migrated tables.
+	 *
+	 * @return string
+	 */
+	private static function check_file() {
+		return Storage::dir() . '/import-check.json';
+	}
+
+	/**
+	 * Remember the check of the last import (shown on the Find & Replace screen).
+	 *
+	 * @param array $check Result of check().
+	 */
+	public static function save_check( array $check ) {
+		$check['time'] = time();
+		file_put_contents( self::check_file(), wp_json_encode( $check ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+	}
+
+	/**
+	 * The check of the last import.
+	 *
+	 * @return array|null
+	 */
+	public static function load_check() {
+		$file = self::check_file();
+		if ( ! is_file( $file ) ) {
+			return null;
+		}
+		$data = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		return is_array( $data ) ? $data : null;
+	}
+
+	/**
+	 * Forget the check of the last import.
+	 */
+	public static function clear_check() {
+		if ( is_file( self::check_file() ) ) {
+			wp_delete_file( self::check_file() );
+		}
 	}
 
 	/**
@@ -735,6 +830,21 @@ class Import_Job {
 		Scheduler::reschedule();
 		wp_cache_flush();
 
+		$check = null;
+		if ( ! empty( $job->data['swapped'] ) ) {
+			try {
+				$check = self::check( $job );
+			} catch ( \Exception $e ) {
+				$check = null;
+			}
+			if ( $check && ( $check['remaining'] || $check['suggestions'] ) ) {
+				self::save_check( $check );
+			} else {
+				self::clear_check();
+			}
+		}
+		$after_login = $check && ( $check['remaining'] || $check['suggestions'] ) ? admin_url( 'admin.php?page=doruva-migrate-replace#dmig-import-check' ) : admin_url( 'admin.php?page=doruva-migrate' );
+
 		$report = isset( $job->data['replace']['report'] ) ? $job->data['replace']['report'] : array();
 		$job->data['status']   = 'done';
 		$job->data['stage']    = 'done';
@@ -752,7 +862,9 @@ class Import_Job {
 			'files_failed' => (int) $job->data['extract']['failed'],
 			'database'     => ! empty( $job->data['swapped'] ),
 			'notes'        => $notes,
-			'login_url'    => wp_login_url( admin_url( 'admin.php?page=doruva-migrate' ) ),
+			'check'        => $check,
+			'login_url'    => wp_login_url( $after_login ),
+			'check_url'    => admin_url( 'admin.php?page=doruva-migrate-replace#dmig-import-check' ),
 			'home'         => home_url( '/' ),
 		);
 		$job->save();

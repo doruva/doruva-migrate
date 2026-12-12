@@ -4,7 +4,7 @@
 
 <p align="center">Back up and move WordPress sites in one click. Smart URL and path replacement, chunked uploads of any size, scheduled backups and WP-CLI.</p>
 
-<p align="center"><a href="https://github.com/doruva/doruva-migrate/releases/latest"><img alt="version 1.0.4" src="https://img.shields.io/badge/version-1.0.4-0e7a57?style=flat-square"></a> <img alt="WordPress 6.4+" src="https://img.shields.io/badge/WordPress-6.4%2B-21759b?style=flat-square"> <img alt="tested up to 7.1" src="https://img.shields.io/badge/tested_up_to-7.1-21759b?style=flat-square"> <img alt="PHP 7.4+" src="https://img.shields.io/badge/PHP-7.4%2B-777bb4?style=flat-square"> <a href="LICENSE"><img alt="license GPLv2+" src="https://img.shields.io/badge/license-GPLv2%2B-0b0f14?style=flat-square"></a></p>
+<p align="center"><a href="https://github.com/doruva/doruva-migrate/releases/latest"><img alt="version 1.0.5" src="https://img.shields.io/badge/version-1.0.5-0e7a57?style=flat-square"></a> <img alt="WordPress 6.4+" src="https://img.shields.io/badge/WordPress-6.4%2B-21759b?style=flat-square"> <img alt="tested up to 7.2" src="https://img.shields.io/badge/tested_up_to-7.2-21759b?style=flat-square"> <img alt="PHP 7.4+" src="https://img.shields.io/badge/PHP-7.4%2B-777bb4?style=flat-square"> <a href="LICENSE"><img alt="license GPLv2+" src="https://img.shields.io/badge/license-GPLv2%2B-0b0f14?style=flat-square"></a></p>
 
 <p align="center"><a href="https://github.com/doruva/doruva-migrate/releases/latest"><b>Download the latest release</b></a> · <a href="https://doruva.com/en/products/wordpress-plugins/doruva-migrate/">Product page</a> · Made by <a href="https://doruva.com">Doruva</a></p>
 
@@ -76,6 +76,10 @@ Doruva Migrate does not contact any external service. Import from a URL is disab
 
 ## Frequently Asked Questions
 
+### My wp-config.php defines WP_HOME / WP_SITEURL (Docker, reverse proxy, tunnel, Local, Bedrock). Is that a problem?
+
+No. Doruva Migrate records both the address in the constant and the address stored in the database, and replaces both. The Export screen warns when they differ. After an import the result screen counts how many rows still contain an old address and offers a one-click replacement if any are left.
+
 ### Why was I logged out after an import?
 
 The user table now comes from the archive. Log in with a username and password of the source site.
@@ -127,6 +131,15 @@ Yes. It is a simple documented, append-only container (see `includes/engine/clas
 <img src=".github/assets/screenshots/screenshot-5.png" alt="Settings: scheduled backups, exclusions and performance." width="100%">
 
 ## Changelog
+
+### 1.0.5
+
+* Fix: on sites that define WP_HOME / WP_SITEURL in wp-config.php (Docker, reverse proxies, Cloudflare tunnels, Local, Bedrock, multi-domain setups) the links in the content kept the address stored in the database, because only the address of the export request was replaced. The archive now records the stored address as well and both are replaced.
+* Fix: archives made with 1.0.4 and earlier are migrated completely too: the stored home and site address are read from the imported database before the replacement starts. Works in the plugin and in the emergency restore script.
+* New: the Export screen warns when WP_HOME / WP_SITEURL differ from the stored address.
+* New: after an import, the number of rows that still contain an old address is counted in post content, GUIDs, post meta and options, with a one-click replacement on the Find & Replace screen when any are left.
+* New: frequent hosts in post GUIDs that are not an address of the source site (for example an old staging domain) are listed as suggestions; they are replaced only if you tick them.
+* WP-CLI: export warns about WP_HOME / WP_SITEURL; import prints the check and the command to fix what is left.
 
 ### 1.0.4
 

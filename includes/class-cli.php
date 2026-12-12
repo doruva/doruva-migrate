@@ -85,6 +85,10 @@ class Cli {
 		$opts['password']     = (string) \WP_CLI\Utils\get_flag_value( $assoc_args, 'password', '' );
 		$opts['label']        = (string) \WP_CLI\Utils\get_flag_value( $assoc_args, 'label', '' );
 		$opts['include_core'] = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'include-core', false );
+		$mismatch = Environment::url_mismatch();
+		if ( $mismatch ) {
+			\WP_CLI::warning( sprintf( 'WP_HOME or WP_SITEURL is defined in wp-config.php: the database stores %s, this request uses %s. Both addresses are recorded in the archive and both will be replaced during the migration.', $mismatch[0], $mismatch[1] ) );
+		}
 		try {
 			$job = Export_Job::start( $opts, 'cli' );
 		} catch ( \Exception $e ) {
@@ -185,6 +189,23 @@ class Cli {
 		}
 		foreach ( (array) $job->data['warnings'] as $w ) {
 			\WP_CLI::warning( $w );
+		}
+		if ( ! empty( $r['check'] ) ) {
+			foreach ( (array) $r['check']['leftovers'] as $l ) {
+				$where = array();
+				foreach ( $l['counts'] as $col => $n ) {
+					if ( $n ) {
+						$where[] = "$col: $n";
+					}
+				}
+				\WP_CLI::log( sprintf( 'Check: %s left in %d rows%s', $l['url'], $l['total'], $where ? ' (' . implode( ', ', $where ) . ')' : '' ) );
+				if ( $l['total'] ) {
+					\WP_CLI::warning( sprintf( 'Fix with: wp doruva-migrate search-replace %s %s', $l['url'], $l['replace'] ) );
+				}
+			}
+			foreach ( (array) $r['check']['suggestions'] as $sg ) {
+				\WP_CLI::warning( sprintf( '%s appears in %d post GUIDs but is not an address of the source site. Not changed; if it is an old address run: wp doruva-migrate search-replace %s %s', $sg['url'], $sg['count'], $sg['url'], $r['check']['home'] ) );
+			}
 		}
 		\WP_CLI::success( sprintf( 'Imported. %d replacements in %d tables, %d files restored.', $r['replacements'], $r['tables'], $r['files'] ) );
 	}

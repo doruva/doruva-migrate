@@ -157,9 +157,162 @@ class Replace_Plan {
 	}
 
 	/**
+	 * Compare two URLs by host, port and path (scheme and trailing slash ignored).
+	 *
+	 * @param string $a URL.
+	 * @param string $b URL.
+	 * @return bool
+	 */
+	public static function same_url( $a, $b ) {
+		$x = self::split_url( $a );
+		$y = self::split_url( $b );
+		if ( ! $x || ! $y ) {
+			return rtrim( (string) $a, '/' ) === rtrim( (string) $b, '/' );
+		}
+		return strtolower( $x['rest'] ) === strtolower( $y['rest'] );
+	}
+
+	/**
+	 * Distinct URLs (compared with same_url), without trailing slashes, first spelling wins.
+	 *
+	 * @param array $urls URLs.
+	 * @return array
+	 */
+	public static function unique_urls( array $urls ) {
+		$out = array();
+		foreach ( $urls as $u ) {
+			$u = rtrim( trim( (string) $u ), '/' );
+			if ( '' === $u || ! self::split_url( $u ) ) {
+				continue;
+			}
+			foreach ( $out as $o ) {
+				if ( self::same_url( $o, $u ) ) {
+					continue 2;
+				}
+			}
+			$out[] = $u;
+		}
+		return $out;
+	}
+
+	/**
+	 * Move a URL from one root to another: rebase( 'https://a.com/wp-content', array( array( 'https://a.com', 'http://b:8080' ) ) )
+	 * gives 'http://b:8080/wp-content'. The first matching root wins; the URL is returned unchanged when none matches.
+	 *
+	 * @param string $url     URL.
+	 * @param array  $aliases List of array( current root, alternative root ).
+	 * @return string
+	 */
+	public static function rebase( $url, array $aliases ) {
+		$url = rtrim( trim( (string) $url ), '/' );
+		$u   = self::split_url( $url );
+		if ( ! $u ) {
+			return $url;
+		}
+		foreach ( $aliases as $alias ) {
+			$from = self::split_url( $alias[0] );
+			$to   = rtrim( trim( (string) $alias[1] ), '/' );
+			if ( ! $from || '' === $to ) {
+				continue;
+			}
+			$len = strlen( $from['rest'] );
+			if ( 0 === strncasecmp( $u['rest'], $from['rest'], $len ) && ( strlen( $u['rest'] ) === $len || '/' === $u['rest'][ $len ] ) ) {
+				return $to . substr( $u['rest'], $len );
+			}
+		}
+		return $url;
+	}
+
+	/**
+	 * Every alternative spelling of the source root URLs.
+	 *
+	 * The manifest's home / siteurl are what get_option() returned during the
+	 * export, which is the WP_HOME / WP_SITEURL constant when one is defined.
+	 * home_db / siteurl_db are the values stored in the database (the ones
+	 * the content was written with) and source_urls lists any further root
+	 * address of the source (also the stored values found in an imported
+	 * dump, which recovers archives made before these keys existed).
+	 *
+	 * @param array $from Source description.
+	 * @return array List of array( url, root key: home|siteurl ).
+	 */
+	public static function source_roots( array $from ) {
+		$roots = array();
+		if ( ! empty( $from['siteurl_db'] ) ) {
+			$roots[] = array( (string) $from['siteurl_db'], 'siteurl' );
+		}
+		if ( ! empty( $from['home_db'] ) ) {
+			$roots[] = array( (string) $from['home_db'], 'home' );
+		}
+		$list = isset( $from['source_urls'] ) && is_array( $from['source_urls'] ) ? $from['source_urls'] : array();
+		foreach ( $list as $u ) {
+			if ( ! is_string( $u ) || '' === trim( $u ) ) {
+				continue;
+			}
+			$is_site = ( ! empty( $from['siteurl'] ) && self::same_url( $u, $from['siteurl'] ) ) || ( ! empty( $from['siteurl_db'] ) && self::same_url( $u, $from['siteurl_db'] ) );
+			$is_home = ( ! empty( $from['home'] ) && self::same_url( $u, $from['home'] ) ) || ( ! empty( $from['home_db'] ) && self::same_url( $u, $from['home_db'] ) );
+			$roots[] = array( $u, $is_site && ! $is_home ? 'siteurl' : 'home' );
+		}
+		$out = array();
+		foreach ( $roots as $r ) {
+			$key = strtolower( (string) ( self::split_url( $r[0] ) ? self::split_url( $r[0] )['rest'] : $r[0] ) ) . '|' . $r[1];
+			if ( ! self::split_url( $r[0] ) || isset( $out[ $key ] ) ) {
+				continue;
+			}
+			if ( ! empty( $from[ $r[1] ] ) && self::same_url( $r[0], $from[ $r[1] ] ) ) {
+				continue; // Same as the primary root; its pairs exist already.
+			}
+			$out[ $key ] = array( rtrim( trim( $r[0] ), '/' ), $r[1] );
+		}
+		return array_values( $out );
+	}
+
+	/**
+	 * Every source URL that must disappear after the migration, mapped to its target.
+	 *
+	 * @param array $from Source.
+	 * @param array $to   Target.
+	 * @return array List of array( old url, new url ), primary roots first.
+	 */
+	public static function url_map( array $from, array $to ) {
+		$keys = array( 'uploads_url', 'content_url', 'home', 'siteurl' );
+		$map  = array();
+		foreach ( $keys as $k ) {
+			if ( ! empty( $from[ $k ] ) && ! empty( $to[ $k ] ) ) {
+				$map[] = array( (string) $from[ $k ], (string) $to[ $k ] );
+			}
+		}
+		foreach ( array( 'uploads_url_db' => 'uploads_url', 'content_url_db' => 'content_url' ) as $k => $t ) {
+			if ( ! empty( $from[ $k ] ) && ! empty( $to[ $t ] ) ) {
+				$map[] = array( (string) $from[ $k ], (string) $to[ $t ] );
+			}
+		}
+		foreach ( self::source_roots( $from ) as $root ) {
+			list( $alias, $rk ) = $root;
+			if ( empty( $from[ $rk ] ) || empty( $to[ $rk ] ) ) {
+				continue;
+			}
+			foreach ( $keys as $k ) {
+				if ( empty( $from[ $k ] ) || empty( $to[ $k ] ) ) {
+					continue;
+				}
+				$src = $k === $rk ? $alias : self::rebase( $from[ $k ], array( array( $from[ $rk ], $alias ) ) );
+				if ( $k !== $rk && self::same_url( $src, $from[ $k ] ) ) {
+					continue; // Not below this root.
+				}
+				$map[] = array( $src, (string) $to[ $k ] );
+			}
+		}
+		return $map;
+	}
+
+	/**
 	 * Build all pairs from a source and a target environment description.
 	 *
-	 * Keys: home, siteurl, uploads_url, content_url, uploads_dir, content_dir, abspath.
+	 * Keys: home, siteurl, uploads_url, content_url, uploads_dir, content_dir, abspath
+	 * and optionally home_db, siteurl_db, uploads_url_db, content_url_db, source_urls.
+	 * Every distinct source URL gets every variant; the result has no duplicate
+	 * search string and the longest search comes first.
 	 *
 	 * @param array $from Source.
 	 * @param array $to   Target.
@@ -167,17 +320,15 @@ class Replace_Plan {
 	 */
 	public static function build( array $from, array $to ) {
 		$pairs = array();
-		foreach ( array( 'uploads_url', 'content_url', 'home', 'siteurl' ) as $k ) {
-			if ( ! empty( $from[ $k ] ) && ! empty( $to[ $k ] ) ) {
-				$pairs = array_merge( $pairs, self::url_pairs( $from[ $k ], $to[ $k ] ) );
-			}
+		foreach ( self::url_map( $from, $to ) as $m ) {
+			$pairs = array_merge( $pairs, self::url_pairs( $m[0], $m[1] ) );
 		}
 		foreach ( array( 'uploads_dir', 'content_dir', 'abspath' ) as $k ) {
 			if ( ! empty( $from[ $k ] ) && ! empty( $to[ $k ] ) ) {
 				$pairs = array_merge( $pairs, self::path_pairs( $from[ $k ], $to[ $k ] ) );
 			}
 		}
-		// De-duplicate by search string, first one wins (home before siteurl).
+		// De-duplicate by search string, first one wins (primary roots before aliases, home before siteurl).
 		$seen = array();
 		$out  = array();
 		foreach ( $pairs as $p ) {
@@ -187,7 +338,69 @@ class Replace_Plan {
 			$seen[ $p[0] ] = true;
 			$out[]         = $p;
 		}
+		usort(
+			$out,
+			static function ( $a, $b ) {
+				return strlen( $b[0] ) - strlen( $a[0] );
+			}
+		);
 		return $out;
+	}
+
+	/**
+	 * Host-and-path needles of every source root URL, for counting leftovers.
+	 *
+	 * @param array $from Source.
+	 * @param array $to   Target.
+	 * @return array List of array( url, needle, replace ). Roots whose text is part of
+	 *               the new address (ex.com -> ex.com/sub) are left out because
+	 *               a LIKE count cannot tell them apart.
+	 */
+	public static function leftover_roots( array $from, array $to ) {
+		$roots = array();
+		foreach ( array( 'home', 'siteurl' ) as $k ) {
+			if ( ! empty( $from[ $k ] ) && ! empty( $to[ $k ] ) ) {
+				$roots[] = array( (string) $from[ $k ], (string) $to[ $k ] );
+			}
+		}
+		foreach ( self::source_roots( $from ) as $r ) {
+			if ( ! empty( $to[ $r[1] ] ) ) {
+				$roots[] = array( $r[0], (string) $to[ $r[1] ] );
+			}
+		}
+		$targets = array();
+		foreach ( array( 'home', 'siteurl' ) as $k ) {
+			$t = ! empty( $to[ $k ] ) ? self::split_url( $to[ $k ] ) : null;
+			if ( $t ) {
+				$targets[] = strtolower( $t['rest'] );
+			}
+		}
+		$out = array();
+		foreach ( $roots as $r ) {
+			$s = self::split_url( $r[0] );
+			if ( ! $s ) {
+				continue;
+			}
+			$key = strtolower( $s['rest'] );
+			$key = 0 === strpos( $key, 'www.' ) ? substr( $key, 4 ) : $key;
+			foreach ( $targets as $t ) {
+				if ( false !== strpos( $t, $key ) ) {
+					continue 2;
+				}
+			}
+			if ( ! isset( $out[ $key ] ) ) {
+				$out[ $key ] = array( rtrim( $r[0], '/' ), rtrim( $r[1], '/' ) );
+			}
+		}
+		$list = array();
+		foreach ( $out as $rest => $r ) {
+			$list[] = array(
+				'url'     => $r[0],
+				'needle'  => $rest,
+				'replace' => $r[1],
+			);
+		}
+		return $list;
 	}
 
 	/**
@@ -203,6 +416,12 @@ class Replace_Plan {
 			if ( ! empty( $from[ $k ] ) && ! empty( $to[ $k ] ) && rtrim( $from[ $k ], '/\\' ) !== rtrim( $to[ $k ], '/\\' ) ) {
 				$key         = rtrim( $from[ $k ], '/\\' ) . ' => ' . rtrim( $to[ $k ], '/\\' );
 				$out[ $key ] = array( rtrim( $from[ $k ], '/\\' ), rtrim( $to[ $k ], '/\\' ) );
+			}
+		}
+		foreach ( self::source_roots( $from ) as $r ) {
+			if ( ! empty( $to[ $r[1] ] ) ) {
+				$key         = $r[0] . ' => ' . rtrim( $to[ $r[1] ], '/\\' );
+				$out[ $key ] = array( $r[0], rtrim( $to[ $r[1] ], '/\\' ) );
 			}
 		}
 		return array_values( $out );

@@ -2,9 +2,9 @@
 Contributors: doruva
 Tags: migration, backup, clone, restore, search replace
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,10 @@ Doruva Migrate does not contact any external service. Import from a URL is disab
 
 == Frequently Asked Questions ==
 
+= My wp-config.php defines WP_HOME / WP_SITEURL (Docker, reverse proxy, tunnel, Local, Bedrock). Is that a problem? =
+
+No. Doruva Migrate records both the address in the constant and the address stored in the database, and replaces both. The Export screen warns when they differ. After an import the result screen counts how many rows still contain an old address and offers a one-click replacement if any are left.
+
 = Why was I logged out after an import? =
 
 The user table now comes from the archive. Log in with a username and password of the source site.
@@ -115,6 +119,14 @@ Yes. It is a simple documented, append-only container (see `includes/engine/clas
 5. Settings: scheduled backups, exclusions and performance.
 
 == Changelog ==
+
+= 1.0.5 =
+* Fix: on sites that define WP_HOME / WP_SITEURL in wp-config.php (Docker, reverse proxies, Cloudflare tunnels, Local, Bedrock, multi-domain setups) the links in the content kept the address stored in the database, because only the address of the export request was replaced. The archive now records the stored address as well and both are replaced.
+* Fix: archives made with 1.0.4 and earlier are migrated completely too: the stored home and site address are read from the imported database before the replacement starts. Works in the plugin and in the emergency restore script.
+* New: the Export screen warns when WP_HOME / WP_SITEURL differ from the stored address.
+* New: after an import, the number of rows that still contain an old address is counted in post content, GUIDs, post meta and options, with a one-click replacement on the Find & Replace screen when any are left.
+* New: frequent hosts in post GUIDs that are not an address of the source site (for example an old staging domain) are listed as suggestions; they are replaced only if you tick them.
+* WP-CLI: export warns about WP_HOME / WP_SITEURL; import prints the check and the command to fix what is left.
 
 = 1.0.4 =
 * Security: database import now accepts only the statements Doruva Migrate itself writes (DROP TABLE, CREATE TABLE, INSERT) for tables with the site's prefix; anything else stops the import before the database is touched.

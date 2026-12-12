@@ -350,6 +350,7 @@ class Admin {
 			</a>
 		</div>
 
+		<?php $this->url_mismatch_notice(); ?>
 		<div class="dmig-columns">
 			<form class="dmig-card dmig-export-form" data-dmig-export-form novalidate>
 				<h2 class="dmig-card-title"><?php esc_html_e( 'What to include', 'doruva-migrate' ); ?></h2>
@@ -513,9 +514,47 @@ class Admin {
 	}
 
 	/**
+	 * Warning when WP_HOME / WP_SITEURL differ from the addresses stored in the database.
+	 */
+	private function url_mismatch_notice() {
+		$mismatch = Environment::url_mismatch();
+		if ( ! $mismatch ) {
+			return;
+		}
+		echo '<div class="dmig-alert is-warning" role="status" data-dmig-url-mismatch><strong>' . esc_html__( 'WP_HOME or WP_SITEURL is defined in wp-config.php.', 'doruva-migrate' ) . '</strong> ';
+		echo esc_html(
+			sprintf(
+				/* translators: 1: address stored in the database, 2: address of the current request */
+				__( 'The database stores %1$s, but you are connected through %2$s. Both addresses are recorded in the archive and both will be replaced during the migration.', 'doruva-migrate' ),
+				$mismatch[0],
+				$mismatch[1]
+			)
+		);
+		echo '</div>';
+	}
+
+	/**
+	 * Result of the check after the last import (old addresses left, unknown hosts).
+	 */
+	private function import_check_card() {
+		$check = Import_Job::load_check();
+		if ( ! is_array( $check ) || ( empty( $check['remaining'] ) && empty( $check['suggestions'] ) ) ) {
+			return;
+		}
+		$data = array(
+			'leftovers'   => isset( $check['leftovers'] ) ? array_values( (array) $check['leftovers'] ) : array(),
+			'suggestions' => isset( $check['suggestions'] ) ? array_values( (array) $check['suggestions'] ) : array(),
+			'remaining'   => isset( $check['remaining'] ) ? (int) $check['remaining'] : 0,
+			'home'        => isset( $check['home'] ) ? (string) $check['home'] : home_url(),
+		);
+		echo '<section class="dmig-card dmig-import-check" id="dmig-import-check" data-dmig-import-check="' . esc_attr( (string) wp_json_encode( $data ) ) . '"></section>';
+	}
+
+	/**
 	 * Find & Replace page.
 	 */
 	private function page_replace() {
+		$this->import_check_card();
 		?>
 		<div class="dmig-columns is-wide-left">
 			<form class="dmig-card" data-dmig-replace-form novalidate>

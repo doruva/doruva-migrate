@@ -643,6 +643,14 @@ class Restore_App {
 		$job['progress'] = 60 + 25 * $job['importer']['offset'] / max( 1, $job['db_size'] );
 		if ( $done ) {
 			@unlink( $job['dbfile'] );
+			// Archives made before 1.0.5 only know the WP_HOME constant; add the address stored in the dump.
+			$opt = self::$state['cfg']['db_prefix'] . 'options';
+			if ( isset( $job['importer']['tables'][ $opt ] ) ) {
+				list( $job['source'], $added ) = Url_Audit::recover_source( new Mysqli_Adapter( $link ), $job['importer']['tables'][ $opt ], (array) $job['source'] );
+				foreach ( $added as $url ) {
+					$job['notes'][] = sprintf( 'The imported database was written for %s. That address was replaced as well.', $url );
+				}
+			}
 			$job['replace'] = Table_Replacer::initial_state( array_keys( $job['importer']['tables'] ) );
 			$job['stage']   = 'replace';
 		}
@@ -668,6 +676,21 @@ class Restore_App {
 	}
 
 	/**
+	 * Source description used for the replacement plan.
+	 *
+	 * @return array
+	 */
+	private static function source() {
+		$job    = self::$state['job'];
+		$source = array();
+		foreach ( array( 'home', 'siteurl', 'uploads_url', 'content_url', 'uploads_dir', 'content_dir', 'abspath', 'home_db', 'siteurl_db', 'uploads_url_db', 'content_url_db' ) as $k ) {
+			$source[ $k ] = isset( $job['source'][ $k ] ) ? (string) $job['source'][ $k ] : '';
+		}
+		$source['source_urls'] = isset( $job['source']['source_urls'] ) && is_array( $job['source']['source_urls'] ) ? array_values( array_filter( $job['source']['source_urls'], 'is_string' ) ) : array();
+		return $source;
+	}
+
+	/**
 	 * URL / path replacement.
 	 *
 	 * @param float $deadline Deadline.
@@ -675,11 +698,7 @@ class Restore_App {
 	private static function stage_replace( $deadline ) {
 		$job    = &self::$state['job'];
 		$link   = self::connect( self::$state['cfg'] );
-		$source = array();
-		foreach ( array( 'home', 'siteurl', 'uploads_url', 'content_url', 'uploads_dir', 'content_dir', 'abspath' ) as $k ) {
-			$source[ $k ] = isset( $job['source'][ $k ] ) ? (string) $job['source'][ $k ] : '';
-		}
-		$replacer = new Replacer( Replace_Plan::build( $source, self::target() ) );
+		$replacer = new Replacer( Replace_Plan::build( self::source(), self::target() ) );
 		$tr       = new Table_Replacer( new Mysqli_Adapter( $link ), $replacer, $job['replace'] );
 		$done     = $tr->run( $deadline );
 		$job['replace']  = $tr->state();
@@ -744,6 +763,21 @@ class Restore_App {
 			file_put_contents( self::root() . '/.htaccess', "# BEGIN WordPress\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteBase $base\nRewriteRule ^index\\.php$ - [L]\nRewriteCond %{REQUEST_FILENAME} !-f\nRewriteCond %{REQUEST_FILENAME} !-d\nRewriteRule . {$base}index.php [L]\n</IfModule>\n# END WordPress\n" );
 		} elseif ( $structure && '' !== $structure[0]['option_value'] && false !== strpos( $server, 'nginx' ) ) {
 			$job['notes'][] = 'nginx: make sure the server block contains "try_files $uri $uri/ /index.php?$args;" for pretty permalinks.';
+		}
+		// Check: rows that still contain an old address, and unknown hosts in post GUIDs.
+		$tables = $job['importer']['tables'];
+		$target = self::target();
+		$source = self::source();
+		foreach ( Url_Audit::leftovers( $db, $dst, Replace_Plan::leftover_roots( $source, $target ), $tables ) as $left ) {
+			if ( $left['total'] > 0 ) {
+				$job['notes'][] = sprintf( '%d rows still contain %s. Replace it with %s using a search-replace tool or Doruva Migrate > Find & Replace.', $left['total'], $left['url'], $left['replace'] );
+			}
+		}
+		if ( isset( $tables[ $dst . 'posts' ] ) ) {
+			$known = array_merge( array( $target['home'], $source['home'], $source['siteurl'], $source['home_db'], $source['siteurl_db'] ), $source['source_urls'] );
+			foreach ( Url_Audit::suggest_hosts( $db, $tables[ $dst . 'posts' ], array_filter( $known ) ) as $s ) {
+				$job['notes'][] = sprintf( '%s appears in %d post addresses but is not an address of the source site. It was not changed; replace it after logging in if it is an old address of this site.', $s['url'], $s['count'] );
+			}
 		}
 		$job['notes'][] = sprintf( '%d files restored, %d replacements in the database.', $job['files'], $job['replace']['replacements'] );
 		$job['notes'][] = 'Log in with a username and password of the source site. This restore script has deleted itself. Delete the .doruva archive from this folder too: it can be downloaded by anyone who guesses its name.';

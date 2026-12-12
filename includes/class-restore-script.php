@@ -22,7 +22,7 @@ class Restore_Script {
 	 *
 	 * @var array
 	 */
-	const ENGINE = array( 'class-archive-format.php', 'class-crypto.php', 'class-archive-reader.php', 'class-sql.php', 'interface-db-adapter.php', 'class-mysqli-adapter.php', 'class-replacer.php', 'class-replace-plan.php', 'class-sql-importer.php', 'class-table-replacer.php' );
+	const ENGINE = array( 'class-archive-format.php', 'class-crypto.php', 'class-archive-reader.php', 'class-sql.php', 'interface-db-adapter.php', 'class-mysqli-adapter.php', 'class-replacer.php', 'class-replace-plan.php', 'class-url-audit.php', 'class-sql-importer.php', 'class-table-replacer.php' );
 
 	/**
 	 * Strip the PHP open tag, namespace and guard of an engine file.

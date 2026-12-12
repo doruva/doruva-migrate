@@ -3,7 +3,7 @@
  * Plugin Name:       Doruva Migrate
  * Plugin URI:        https://doruva.com/en/products/wordpress-plugins/doruva-migrate/
  * Description:       Backup and one-click migration for WordPress. Export the whole site into a single streamable archive, import it anywhere and let the smart URL and path replacement do the rest.
- * Version:           1.0.4
+ * Version:           1.0.5
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Doruva
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DORUVA_MIG_VERSION', '1.0.4' );
+define( 'DORUVA_MIG_VERSION', '1.0.5' );
 define( 'DORUVA_MIG_FILE', __FILE__ );
 define( 'DORUVA_MIG_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DORUVA_MIG_URL', plugin_dir_url( __FILE__ ) );

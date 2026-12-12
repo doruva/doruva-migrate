@@ -702,6 +702,7 @@
 			if ( r.report && Object.keys( r.report ).length ) {
 				result.appendChild( reportTable( r.report ) );
 			}
+			if ( r.check ) { result.appendChild( checkSection( r ) ); }
 			( r.notes || [] ).forEach( function ( n ) { result.appendChild( alertBox( 'info', n ) ); } );
 			if ( r.skipped ) { result.appendChild( alertBox( 'warning', sprintf( __( '%d values could not be processed safely (custom serialized objects) and were left unchanged.', 'doruva-migrate' ), r.skipped ) ) ); }
 			if ( r.files_failed ) { result.appendChild( alertBox( 'warning', sprintf( __( '%d files could not be written. Check folder permissions.', 'doruva-migrate' ), r.files_failed ) ) ); }
@@ -746,6 +747,116 @@
 		if ( root.getAttribute( 'data-preselect' ) ) {
 			inspect( root.getAttribute( 'data-preselect' ) );
 		}
+	}
+
+	function leftoverTable( leftovers ) {
+		var tbody = h( 'tbody' );
+		leftovers.forEach( function ( l ) {
+			var cols = Object.keys( l.counts || {} ).filter( function ( k ) { return l.counts[ k ] > 0; } ).map( function ( k ) { return k + ': ' + num( l.counts[ k ] ); } );
+			tbody.appendChild( h( 'tr', {},
+				h( 'td', {}, h( 'code', {}, hostOf( l.url ) ) ),
+				h( 'td', { class: 'is-num' }, num( l.total ) ),
+				h( 'td', {}, cols.length ? cols.join( ' · ' ) : '—' )
+			) );
+		} );
+		return h( 'div', { class: 'dmig-table-wrap' }, h( 'table', { class: 'dmig-table' },
+			h( 'thead', {}, h( 'tr', {},
+				h( 'th', { scope: 'col' }, __( 'Old address', 'doruva-migrate' ) ),
+				h( 'th', { scope: 'col', class: 'is-num' }, __( 'Rows left', 'doruva-migrate' ) ),
+				h( 'th', { scope: 'col' }, __( 'Where', 'doruva-migrate' ) )
+			) ),
+			tbody
+		) );
+	}
+
+	function suggestionText( s ) {
+		return sprintf( __( '%1$s appears in %2$s post addresses (%3$s%%) but is not an address of the source site.', 'doruva-migrate' ), s.host, num( s.count ), s.share );
+	}
+
+	// Check after an import, on the import result screen.
+	function checkSection( r ) {
+		var c = r.check;
+		var box = h( 'div', { class: 'dmig-field dmig-check-result' }, h( 'span', { class: 'dmig-label' }, __( 'Check after the migration', 'doruva-migrate' ) ) );
+		if ( c.leftovers && c.leftovers.length ) { box.appendChild( leftoverTable( c.leftovers ) ); }
+		if ( c.remaining ) {
+			box.appendChild( alertBox( 'warning', sprintf( __( '%s rows still contain an old address. One more replacement fixes them.', 'doruva-migrate' ), num( c.remaining ) ) ) );
+		} else {
+			box.appendChild( alertBox( 'info', __( 'No old address is left in post content, GUIDs, post meta or options.', 'doruva-migrate' ) ) );
+		}
+		( c.suggestions || [] ).forEach( function ( s ) { box.appendChild( alertBox( 'info', suggestionText( s ) ) ); } );
+		if ( c.remaining || ( c.suggestions && c.suggestions.length ) ) {
+			box.appendChild( h( 'div', { class: 'dmig-actions' },
+				r.database
+					? h( 'a', { class: 'dmig-btn', href: r.login_url }, c.remaining ? __( 'Log in and fix the remaining addresses', 'doruva-migrate' ) : __( 'Log in and review these addresses', 'doruva-migrate' ) )
+					: h( 'a', { class: 'dmig-btn', href: r.check_url }, c.remaining ? __( 'Fix the remaining addresses', 'doruva-migrate' ) : __( 'Review these addresses', 'doruva-migrate' ) )
+			) );
+		}
+		return box;
+	}
+
+	// Card on the Find & Replace screen: replace what the last import left behind.
+	function importCheckCard( card ) {
+		var data;
+		try { data = JSON.parse( card.getAttribute( 'data-dmig-import-check' ) ); } catch ( e ) { return; }
+		var progress = new Progress( 'replace' );
+		var checks = [];
+		card.appendChild( h( 'h2', { class: 'dmig-card-title' }, __( 'Check after the last import', 'doruva-migrate' ) ) );
+		if ( data.remaining ) {
+			card.appendChild( h( 'p', {}, sprintf( __( '%s rows still contain an old address of the source site.', 'doruva-migrate' ), num( data.remaining ) ) ) );
+			card.appendChild( leftoverTable( data.leftovers.filter( function ( l ) { return l.total > 0; } ) ) );
+		}
+		if ( data.suggestions && data.suggestions.length ) {
+			var list = h( 'div', { class: 'dmig-field' }, h( 'span', { class: 'dmig-label' }, __( 'Other addresses found in the content (replaced only if you tick them)', 'doruva-migrate' ) ) );
+			data.suggestions.forEach( function ( s, i ) {
+				var id = 'dmig-sugg-' + i;
+				var cb = h( 'input', { type: 'checkbox', id: id, value: s.url } );
+				checks.push( cb );
+				list.appendChild( h( 'label', { class: 'dmig-check', for: id }, cb, ' ', h( 'code', {}, s.url ), ' → ', h( 'code', {}, data.home ), h( 'span', { class: 'dmig-help' }, ' ' + suggestionText( s ) ) ) );
+			} );
+			card.appendChild( list );
+		}
+		var out = h( 'div' );
+		var run = h( 'button', { type: 'button', class: 'dmig-btn is-primary' }, __( 'Replace the remaining addresses now', 'doruva-migrate' ) );
+		var hide = h( 'button', { type: 'button', class: 'dmig-btn is-ghost' }, __( 'Dismiss', 'doruva-migrate' ) );
+		function pairs() {
+			var p = data.leftovers.filter( function ( l ) { return l.total > 0; } ).map( function ( l ) { return { search: l.url, replace: l.replace }; } );
+			checks.forEach( function ( cb ) { if ( cb.checked ) { p.push( { search: cb.value, replace: data.home } ); } } );
+			return p;
+		}
+		function sync() { run.disabled = ! pairs().length; }
+		checks.forEach( function ( cb ) { cb.addEventListener( 'change', sync ); } );
+		sync();
+		hide.addEventListener( 'click', function () {
+			api( 'import-check', { method: 'DELETE' } ).then( function () { card.remove(); } ).catch( function ( e ) { out.textContent = ''; out.appendChild( alertBox( 'error', e.message ) ); } );
+		} );
+		run.addEventListener( 'click', function () {
+			var p = pairs();
+			if ( ! p.length ) { return; }
+			if ( ! window.confirm( __( 'Replace now? This changes the database immediately. Make sure you have a backup.', 'doruva-migrate' ) ) ) { return; }
+			run.disabled = true;
+			hide.disabled = true;
+			api( 'replace', { body: { pairs: p, tables: [], smart: true, case_insensitive: false, dry_run: false } } ).then( function ( job ) {
+				progress.show( __( 'Replacing', 'doruva-migrate' ) );
+				return runJob( job, progress );
+			} ).then( function ( job ) {
+				progress.hide();
+				out.textContent = '';
+				if ( job.status !== 'done' ) {
+					out.appendChild( alertBox( job.status === 'cancelled' ? 'info' : 'error', job.message ) );
+					run.disabled = false;
+					hide.disabled = false;
+					return;
+				}
+				out.appendChild( alertBox( 'info', sprintf( __( '%1$s replacements in %2$s rows across %3$s tables.', 'doruva-migrate' ), num( job.result.replacements ), num( job.result.rows ), num( job.result.tables ) ) ) );
+				return api( 'import-check', { method: 'DELETE' } ).then( function () { run.remove(); hide.remove(); } );
+			} ).catch( function ( e ) {
+				progress.fail( e.message );
+				run.disabled = false;
+				hide.disabled = false;
+			} );
+		} );
+		card.appendChild( h( 'div', { class: 'dmig-actions' }, run, hide ) );
+		card.appendChild( out );
 	}
 
 	function reportTable( report ) {
@@ -880,6 +991,8 @@
 	 * ------------------------------------------------------------------ */
 
 	function replacePage() {
+		var checkCard = $( '[data-dmig-import-check]' );
+		if ( checkCard ) { importCheckCard( checkCard ); }
 		var form = $( '[data-dmig-replace-form]' );
 		var pairs = initPairs( 'replace', [ [ '', '' ] ] );
 		var list = $( '[data-dmig-table-list]' );
