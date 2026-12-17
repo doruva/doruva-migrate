@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       Doruva Migrate
- * Plugin URI:        https://doruva.com/en/products/wordpress-plugins/doruva-migrate/
+ * Plugin URI:        https://github.com/doruva/doruva-migrate
  * Description:       Backup and one-click migration for WordPress. Export the whole site into a single streamable archive, import it anywhere and let the smart URL and path replacement do the rest.
  * Version:           1.0.6
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Doruva
- * Author URI:        https://doruva.com
+ * Author URI:        https://github.com/doruva
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       doruva-migrate

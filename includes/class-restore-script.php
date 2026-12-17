@@ -68,7 +68,7 @@ class Restore_Script {
 		$hash     = password_hash( $password, PASSWORD_DEFAULT );
 
 		$head  = "<?php\n";
-		$head .= "/**\n * Doruva Migrate emergency restore script.\n * Generated " . gmdate( 'Y-m-d H:i' ) . " UTC by Doruva Migrate " . DORUVA_MIG_VERSION . " (https://doruva.com/en/products/wordpress-plugins/doruva-migrate/).\n * Licensed GPL-2.0-or-later. Delete this file when you are done; it deletes itself after a successful restore.\n */\n\n";
+		$head .= "/**\n * Doruva Migrate emergency restore script.\n * Generated " . gmdate( 'Y-m-d H:i' ) . " UTC by Doruva Migrate " . DORUVA_MIG_VERSION . " (https://github.com/doruva/doruva-migrate).\n * Licensed GPL-2.0-or-later. Delete this file when you are done; it deletes itself after a successful restore.\n */\n\n";
 		$head .= "namespace Doruva\\Migrate;\n\n";
 		$head .= "define( 'DORUVA_MIG_STANDALONE', true );\n";
 		$head .= "if ( ! defined( 'ABSPATH' ) ) {\n\tdefine( 'ABSPATH', dirname( (string) realpath( (string) \$_SERVER['SCRIPT_FILENAME'] ) ) . '/' );\n}\n";

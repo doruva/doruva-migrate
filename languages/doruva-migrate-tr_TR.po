@@ -23,11 +23,6 @@ msgstr ""
 msgid "Doruva Migrate"
 msgstr "Doruva Taşıma"
 
-#. Plugin URI of the plugin
-#: doruva-migrate.php
-msgid "https://doruva.com/en/products/wordpress-plugins/doruva-migrate/"
-msgstr "https://doruva.com/urunler/wordpress-eklentileri/doruva-migrate/"
-
 #. Description of the plugin
 #: doruva-migrate.php
 msgid "Backup and one-click migration for WordPress. Export the whole site into a single streamable archive, import it anywhere and let the smart URL and path replacement do the rest."
@@ -37,11 +32,6 @@ msgstr "WordPress için yedekleme ve tek tıkla taşıma. Tüm siteyi tek bir ak
 #: doruva-migrate.php
 msgid "Doruva"
 msgstr "Doruva"
-
-#. Author URI of the plugin
-#: doruva-migrate.php
-msgid "https://doruva.com"
-msgstr "https://doruva.com"
 
 #: includes/class-admin.php:76
 msgid "Export"
@@ -1593,3 +1583,13 @@ msgstr "Dosyalar ve veritabanı yerinde, içe aktarılan site etkin. Yalnızca s
 #, js-format
 msgid "A plugin of the imported site blocked the last request: \"%s\". Log in and the step finishes automatically. If links return 404, re-save Settings > Permalinks."
 msgstr "İçe aktarılan sitedeki bir eklenti son isteği engelledi: \"%s\". Giriş yaptığınızda bu adım kendiliğinden tamamlanır. Bağlantılar 404 verirse Ayarlar > Kalıcı Bağlantılar sayfasını yeniden kaydedin."
+
+#. Plugin URI of the plugin
+#: doruva-migrate.php
+msgid "https://github.com/doruva/doruva-migrate"
+msgstr "https://github.com/doruva/doruva-migrate"
+
+#. Author URI of the plugin
+#: doruva-migrate.php
+msgid "https://github.com/doruva"
+msgstr "https://github.com/doruva"
