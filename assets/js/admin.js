@@ -291,7 +291,13 @@
 					// The database was swapped while a request was in flight.
 					useKey = true;
 				}
-				if ( failures > 5 || ( err.fatal && err.status !== 403 ) ) {
+				var afterSwap = useKey && current.type === 'import' && current.stage === 'finalize';
+				if ( failures > 5 || ( err.fatal && err.status !== 403 ) || ( afterSwap && err.fatal && failures > 2 ) ) {
+					if ( afterSwap ) {
+						// The new database is already active; only the last clean-up could not run.
+						// It is finished on the next admin page load after logging in.
+						return Object.assign( {}, current, { status: 'interrupted', message: err.message } );
+					}
 					throw err;
 				}
 				progress.detail.textContent = sprintf( __( 'Connection problem, retrying (%d)…', 'doruva-migrate' ), failures );
@@ -643,6 +649,11 @@
 					showImportResult( job );
 					return;
 				}
+				if ( job.status === 'interrupted' ) {
+					progress.hide();
+					showInterrupted( job );
+					return;
+				}
 				if ( job.status === 'cancelled' ) {
 					progress.hide();
 					source.hidden = false;
@@ -666,6 +677,25 @@
 
 		function appendRetry() {
 			progress.el.appendChild( h( 'div', { class: 'dmig-actions' }, h( 'a', { class: 'dmig-btn', href: window.location.href }, __( 'Start over', 'doruva-migrate' ) ) ) );
+		}
+
+		function showInterrupted( job ) {
+			result.textContent = '';
+			result.hidden = false;
+			result.classList.add( 'is-success' );
+			result.appendChild( h( 'div', { class: 'dmig-result-head' }, successIcon(), h( 'div', {},
+				h( 'h2', {}, __( 'Site imported', 'doruva-migrate' ) ),
+				h( 'p', { class: 'dmig-summary' }, __( 'Files and database are in place and the imported site is active. Only the last clean-up step (permalinks and caches) is left.', 'doruva-migrate' ) )
+			) ) );
+			result.appendChild( alertBox( 'warning', sprintf( __( 'A plugin of the imported site blocked the last request: "%s". Log in and the step finishes automatically. If links return 404, re-save Settings > Permalinks.', 'doruva-migrate' ), ( job.message || '' ).replace( /[.!]\s*$/, '' ) ) ) );
+			result.appendChild( h( 'div', { class: 'dmig-login-box' },
+				h( 'h3', {}, __( 'Log in again', 'doruva-migrate' ) ),
+				h( 'p', {}, __( 'You were logged out because the user accounts now come from the imported site. Use a username and password of the SOURCE site.', 'doruva-migrate' ) ),
+				h( 'div', { class: 'dmig-actions' },
+					h( 'a', { class: 'dmig-btn is-primary is-large', href: cfg.loginUrl }, __( 'Log in', 'doruva-migrate' ) )
+				)
+			) );
+			result.scrollIntoView( { behavior: 'smooth', block: 'start' } );
 		}
 
 		function showImportResult( job ) {

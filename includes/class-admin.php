@@ -27,12 +27,43 @@ class Admin {
 	 * Hooks.
 	 */
 	public function register() {
+		add_action( 'admin_init', array( $this, 'resume_import' ) );
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'no_auth_check' ), 1 );
 		add_action( 'admin_post_doruva_mig_download', array( $this, 'download' ) );
 		add_action( 'admin_post_doruva_mig_restore_script', array( $this, 'download_restore_script' ) );
 		add_filter( 'plugin_action_links_' . DORUVA_MIG_BASENAME, array( $this, 'action_links' ) );
+	}
+
+	/**
+	 * Finish an import that stopped after its database was activated.
+	 */
+	public function resume_import() {
+		if ( wp_doing_ajax() || ! Rest::can_manage() ) {
+			return;
+		}
+		$job = Import_Job::resume_pending();
+		if ( ! $job ) {
+			return;
+		}
+		$done = 'done' === $job->data['status'];
+		add_action(
+			'admin_notices',
+			static function () use ( $done, $job ) {
+				if ( $done ) {
+					$check = isset( $job->data['result']['check'] ) ? $job->data['result']['check'] : null;
+					echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Doruva Migrate finished the last step of the import (permalinks and caches). The site is ready.', 'doruva-migrate' );
+					if ( $check && ( $check['remaining'] || $check['suggestions'] ) ) {
+						echo ' <a href="' . esc_url( admin_url( 'admin.php?page=doruva-migrate-replace#dmig-import-check' ) ) . '">' . esc_html__( 'Review the remaining old addresses', 'doruva-migrate' ) . '</a>';
+					}
+					echo '</p></div>';
+				} else {
+					/* translators: %s: error message */
+					echo '<div class="notice notice-warning"><p>' . esc_html( sprintf( __( 'Doruva Migrate could not finish the last step of the import: %s Re-save Settings > Permalinks and clear your caches.', 'doruva-migrate' ), (string) $job->data['message'] ) ) . '</p></div>';
+				}
+			}
+		);
 	}
 
 	/**

@@ -4,7 +4,7 @@ Tags: migration, backup, clone, restore, search replace
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,10 @@ Yes. It is a simple documented, append-only container (see `includes/engine/clas
 5. Settings: scheduled backups, exclusions and performance.
 
 == Changelog ==
+
+= 1.0.6 =
+* Fix: after the database was activated, a security or connector plugin of the imported site could reject the remaining import requests (for example "invalid key" or "not connected" errors) and the import stopped at 97% with an error, although the site had already been moved. Requests that carry the valid one-time import key now reach the import even when another plugin blocks REST requests without a login.
+* Fix: if the last step still cannot run, the import screen now says that the site was imported and asks you to log in, instead of showing a failure. The last step (permalinks and caches) then finishes automatically on the first admin page you open.
 
 = 1.0.5 =
 * Fix: on sites that define WP_HOME / WP_SITEURL in wp-config.php (Docker, reverse proxies, Cloudflare tunnels, Local, Bedrock, multi-domain setups) the links in the content kept the address stored in the database, because only the address of the export request was replaced. The archive now records the stored address as well and both are replaced.

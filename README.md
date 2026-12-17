@@ -4,7 +4,7 @@
 
 <p align="center">Back up and move WordPress sites in one click. Smart URL and path replacement, chunked uploads of any size, scheduled backups and WP-CLI.</p>
 
-<p align="center"><a href="https://github.com/doruva/doruva-migrate/releases/latest"><img alt="version 1.0.5" src="https://img.shields.io/badge/version-1.0.5-0e7a57?style=flat-square"></a> <img alt="WordPress 6.4+" src="https://img.shields.io/badge/WordPress-6.4%2B-21759b?style=flat-square"> <img alt="tested up to 7.2" src="https://img.shields.io/badge/tested_up_to-7.2-21759b?style=flat-square"> <img alt="PHP 7.4+" src="https://img.shields.io/badge/PHP-7.4%2B-777bb4?style=flat-square"> <a href="LICENSE"><img alt="license GPLv2+" src="https://img.shields.io/badge/license-GPLv2%2B-0b0f14?style=flat-square"></a></p>
+<p align="center"><a href="https://github.com/doruva/doruva-migrate/releases/latest"><img alt="version 1.0.6" src="https://img.shields.io/badge/version-1.0.6-0e7a57?style=flat-square"></a> <img alt="WordPress 6.4+" src="https://img.shields.io/badge/WordPress-6.4%2B-21759b?style=flat-square"> <img alt="tested up to 7.2" src="https://img.shields.io/badge/tested_up_to-7.2-21759b?style=flat-square"> <img alt="PHP 7.4+" src="https://img.shields.io/badge/PHP-7.4%2B-777bb4?style=flat-square"> <a href="LICENSE"><img alt="license GPLv2+" src="https://img.shields.io/badge/license-GPLv2%2B-0b0f14?style=flat-square"></a></p>
 
 <p align="center"><a href="https://github.com/doruva/doruva-migrate/releases/latest"><b>Download the latest release</b></a> · <a href="https://doruva.com/en/products/wordpress-plugins/doruva-migrate/">Product page</a> · Made by <a href="https://doruva.com">Doruva</a></p>
 
@@ -131,6 +131,11 @@ Yes. It is a simple documented, append-only container (see `includes/engine/clas
 <img src=".github/assets/screenshots/screenshot-5.png" alt="Settings: scheduled backups, exclusions and performance." width="100%">
 
 ## Changelog
+
+### 1.0.6
+
+* Fix: after the database was activated, a security or connector plugin of the imported site could reject the remaining import requests (for example "invalid key" or "not connected" errors) and the import stopped at 97% with an error, although the site had already been moved. Requests that carry the valid one-time import key now reach the import even when another plugin blocks REST requests without a login.
+* Fix: if the last step still cannot run, the import screen now says that the site was imported and asks you to log in, instead of showing a failure. The last step (permalinks and caches) then finishes automatically on the first admin page you open.
 
 ### 1.0.5
 

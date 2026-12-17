@@ -635,6 +635,56 @@ class Import_Job {
 	}
 
 	/**
+	 * File that names an import whose database is active but which has not finalized yet.
+	 *
+	 * @return string
+	 */
+	private static function pending_file() {
+		return Storage::dir() . '/import-pending.json';
+	}
+
+	/**
+	 * Remember (or forget, with '') the import that still has to finalize.
+	 *
+	 * @param string $id Job id.
+	 */
+	private static function set_pending( $id ) {
+		$file = self::pending_file();
+		if ( '' === $id ) {
+			if ( is_file( $file ) ) {
+				wp_delete_file( $file );
+			}
+			return;
+		}
+		file_put_contents( $file, wp_json_encode( array( 'id' => $id ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+	}
+
+	/**
+	 * Finish an import whose browser lost the connection after the database swap,
+	 * for example because a plugin of the imported site blocked the REST request.
+	 * Runs for an administrator on the next admin page load.
+	 *
+	 * @return Job|null The finished job, or null when nothing was pending.
+	 */
+	public static function resume_pending() {
+		$file = self::pending_file();
+		if ( ! is_file( $file ) ) {
+			return null;
+		}
+		$data = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$job  = is_array( $data ) && ! empty( $data['id'] ) && is_string( $data['id'] ) ? Job::load( $data['id'] ) : null;
+		if ( ! $job || 'import' !== $job->data['type'] || empty( $job->data['swapped'] ) || ! $job->is_running() ) {
+			self::set_pending( '' );
+			return null;
+		}
+		$job = Runner::step( $job );
+		if ( ! $job->is_running() ) {
+			self::set_pending( '' );
+		}
+		return $job;
+	}
+
+	/**
 	 * Replacement pairs for this migration.
 	 *
 	 * @param Job $job Job.
@@ -776,6 +826,7 @@ class Import_Job {
 		$job->data['progress'] = self::progress( 'swap', 1 );
 		wp_delete_file( $job->dir() . '/database.sql' );
 		$job->save();
+		self::set_pending( $job->id );
 	}
 
 	/**
@@ -868,6 +919,7 @@ class Import_Job {
 			'home'         => home_url( '/' ),
 		);
 		$job->save();
+		self::set_pending( '' );
 
 		/**
 		 * Fires after an import finished.

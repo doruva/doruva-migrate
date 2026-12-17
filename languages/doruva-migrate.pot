@@ -2,24 +2,24 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Doruva Migrate 1.0.4\n"
+"Project-Id-Version: Doruva Migrate 1.0.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doruva-migrate\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T21:40:45+00:00\n"
+"POT-Creation-Date: 2026-12-17T13:22:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: doruva-migrate\n"
 
 #. Plugin Name of the plugin
 #: doruva-migrate.php
-#: includes/class-admin.php:62
-#: includes/class-admin.php:64
-#: includes/class-admin.php:230
-#: includes/class-admin.php:232
+#: includes/class-admin.php:93
+#: includes/class-admin.php:95
+#: includes/class-admin.php:261
+#: includes/class-admin.php:263
 msgid "Doruva Migrate"
 msgstr ""
 
@@ -43,624 +43,638 @@ msgstr ""
 msgid "https://doruva.com"
 msgstr ""
 
-#: includes/class-admin.php:45
+#: includes/class-admin.php:56
+msgid "Doruva Migrate finished the last step of the import (permalinks and caches). The site is ready."
+msgstr ""
+
+#: includes/class-admin.php:58
+msgid "Review the remaining old addresses"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/class-admin.php:63
+#, php-format
+msgid "Doruva Migrate could not finish the last step of the import: %s Re-save Settings > Permalinks and clear your caches."
+msgstr ""
+
+#: includes/class-admin.php:76
 msgid "Export"
 msgstr ""
 
-#: includes/class-admin.php:46
-#: includes/class-admin.php:655
+#: includes/class-admin.php:77
+#: includes/class-admin.php:686
 msgid "Import"
 msgstr ""
 
-#: includes/class-admin.php:47
-#: includes/class-admin.php:483
+#: includes/class-admin.php:78
+#: includes/class-admin.php:514
 msgid "Backups"
 msgstr ""
 
-#: includes/class-admin.php:48
-#: includes/class-admin.php:561
+#: includes/class-admin.php:79
+#: includes/class-admin.php:592
 msgid "Find & Replace"
 msgstr ""
 
-#: includes/class-admin.php:49
+#: includes/class-admin.php:80
 msgid "Settings"
 msgstr ""
 
-#: includes/class-admin.php:50
+#: includes/class-admin.php:81
 msgid "Help"
 msgstr ""
 
-#: includes/class-admin.php:75
+#: includes/class-admin.php:106
 msgid "Export / Import"
 msgstr ""
 
-#: includes/class-admin.php:183
+#: includes/class-admin.php:214
 msgid "Sorry, you are not allowed to download backups."
 msgstr ""
 
-#: includes/class-admin.php:188
-#: includes/class-rest.php:340
-#: includes/class-rest.php:375
-#: includes/class-rest.php:395
+#: includes/class-admin.php:219
+#: includes/class-rest.php:390
+#: includes/class-rest.php:425
+#: includes/class-rest.php:445
 msgid "Backup not found."
 msgstr ""
 
-#: includes/class-admin.php:200
+#: includes/class-admin.php:231
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: includes/class-admin.php:205
+#: includes/class-admin.php:236
 msgid "This download link has expired. Generate a new restore script."
 msgstr ""
 
-#: includes/class-admin.php:233
+#: includes/class-admin.php:264
 msgid "Doruva Migrate sections"
 msgstr ""
 
-#: includes/class-admin.php:247
+#: includes/class-admin.php:278
 msgid "Doruva Migrate 1.0 does not support multisite networks yet."
 msgstr ""
 
-#: includes/class-admin.php:300
+#: includes/class-admin.php:331
 msgid "Preparing"
 msgstr ""
 
-#: includes/class-admin.php:301
+#: includes/class-admin.php:332
 msgid "Scanning files"
 msgstr ""
 
-#: includes/class-admin.php:302
+#: includes/class-admin.php:333
 msgid "Exporting database"
 msgstr ""
 
-#: includes/class-admin.php:303
+#: includes/class-admin.php:334
 msgid "Archiving files"
 msgstr ""
 
-#: includes/class-admin.php:304
+#: includes/class-admin.php:335
 msgid "Finishing"
 msgstr ""
 
-#: includes/class-admin.php:307
+#: includes/class-admin.php:338
 msgid "Uploading"
 msgstr ""
 
-#: includes/class-admin.php:308
+#: includes/class-admin.php:339
 msgid "Verifying archive"
 msgstr ""
 
-#: includes/class-admin.php:309
+#: includes/class-admin.php:340
 msgid "Restoring files"
 msgstr ""
 
-#: includes/class-admin.php:310
+#: includes/class-admin.php:341
 msgid "Importing database"
 msgstr ""
 
-#: includes/class-admin.php:311
+#: includes/class-admin.php:342
 msgid "Replacing URLs & paths"
 msgstr ""
 
-#: includes/class-admin.php:312
+#: includes/class-admin.php:343
 msgid "Preparing tables"
 msgstr ""
 
-#: includes/class-admin.php:313
+#: includes/class-admin.php:344
 msgid "Activating new database"
 msgstr ""
 
-#: includes/class-admin.php:314
+#: includes/class-admin.php:345
 msgid "Permalinks & caches"
 msgstr ""
 
-#: includes/class-admin.php:317
+#: includes/class-admin.php:348
 msgid "Scanning tables"
 msgstr ""
 
-#: includes/class-admin.php:330
-#: includes/class-admin.php:464
+#: includes/class-admin.php:361
+#: includes/class-admin.php:495
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-admin.php:343
-#: includes/class-admin.php:396
-#: assets/js/admin.js:898
+#: includes/class-admin.php:374
+#: includes/class-admin.php:427
+#: assets/js/admin.js:928
 msgid "Export site"
 msgstr ""
 
-#: includes/class-admin.php:344
+#: includes/class-admin.php:375
 msgid "Database, media, themes and plugins in one .doruva file — ready to move or keep as a backup."
 msgstr ""
 
-#: includes/class-admin.php:348
+#: includes/class-admin.php:379
 msgid "Import site"
 msgstr ""
 
-#: includes/class-admin.php:349
+#: includes/class-admin.php:380
 msgid "Upload an archive. URLs, paths and the table prefix are adapted to this site automatically."
 msgstr ""
 
-#: includes/class-admin.php:356
+#: includes/class-admin.php:387
 msgid "What to include"
 msgstr ""
 
-#: includes/class-admin.php:357
+#: includes/class-admin.php:388
 msgid "Everything is included by default. Your backup folder, caches, .git and node_modules are always skipped."
 msgstr ""
 
-#: includes/class-admin.php:360
-#: includes/class-admin.php:603
+#: includes/class-admin.php:391
+#: includes/class-admin.php:634
 msgid "Skip media library"
 msgstr ""
 
-#: includes/class-admin.php:360
+#: includes/class-admin.php:391
 msgid "wp-content/uploads"
 msgstr ""
 
-#: includes/class-admin.php:361
+#: includes/class-admin.php:392
 msgid "Skip all themes"
 msgstr ""
 
-#: includes/class-admin.php:362
+#: includes/class-admin.php:393
 msgid "Skip inactive themes"
 msgstr ""
 
-#: includes/class-admin.php:363
+#: includes/class-admin.php:394
 msgid "Skip all plugins"
 msgstr ""
 
-#: includes/class-admin.php:364
+#: includes/class-admin.php:395
 msgid "Skip inactive plugins"
 msgstr ""
 
-#: includes/class-admin.php:365
-#: includes/class-admin.php:606
+#: includes/class-admin.php:396
+#: includes/class-admin.php:637
 msgid "Skip spam comments"
 msgstr ""
 
-#: includes/class-admin.php:366
-#: includes/class-admin.php:607
+#: includes/class-admin.php:397
+#: includes/class-admin.php:638
 msgid "Skip post revisions"
 msgstr ""
 
-#: includes/class-admin.php:367
+#: includes/class-admin.php:398
 msgid "Skip cache folders"
 msgstr ""
 
-#: includes/class-admin.php:368
+#: includes/class-admin.php:399
 msgid "Files only (no database)"
 msgstr ""
 
-#: includes/class-admin.php:369
+#: includes/class-admin.php:400
 msgid "Database only"
 msgstr ""
 
-#: includes/class-admin.php:373
+#: includes/class-admin.php:404
 msgid "Advanced options"
 msgstr ""
 
-#: includes/class-admin.php:375
+#: includes/class-admin.php:406
 msgid "Exclude paths"
 msgstr ""
 
-#: includes/class-admin.php:377
+#: includes/class-admin.php:408
 msgid "One per line, relative to wp-content. Wildcards (*) are allowed; a plain name matches any file or folder with that name."
 msgstr ""
 
-#: includes/class-admin.php:380
+#: includes/class-admin.php:411
 msgid "Find & replace in the exported database"
 msgstr ""
 
-#: includes/class-admin.php:382
+#: includes/class-admin.php:413
 msgid "Add replacement"
 msgstr ""
 
-#: includes/class-admin.php:383
+#: includes/class-admin.php:414
 msgid "Only the archive is changed, never this site. Not needed for normal migrations: URLs are replaced automatically on import."
 msgstr ""
 
-#: includes/class-admin.php:386
+#: includes/class-admin.php:417
 msgid "Password protect (AES-256)"
 msgstr ""
 
-#: includes/class-admin.php:387
+#: includes/class-admin.php:418
 msgid "Leave empty for no encryption"
 msgstr ""
 
-#: includes/class-admin.php:387
+#: includes/class-admin.php:418
 msgid "OpenSSL is not available on this server"
 msgstr ""
 
-#: includes/class-admin.php:388
+#: includes/class-admin.php:419
 msgid "The password cannot be recovered. Without it the archive cannot be imported."
 msgstr ""
 
-#: includes/class-admin.php:391
-#: assets/js/admin.js:946
+#: includes/class-admin.php:422
+#: assets/js/admin.js:976
 msgid "Label"
 msgstr ""
 
-#: includes/class-admin.php:392
+#: includes/class-admin.php:423
 msgid "e.g. Before redesign"
 msgstr ""
 
-#: includes/class-admin.php:400
+#: includes/class-admin.php:431
 msgid "Pre-flight check"
 msgstr ""
 
-#: includes/class-admin.php:417
+#: includes/class-admin.php:448
 msgid "Import a site"
 msgstr ""
 
-#: includes/class-admin.php:418
+#: includes/class-admin.php:449
 msgid "Choose a .doruva archive. Nothing changes until you review the details and confirm."
 msgstr ""
 
-#: includes/class-admin.php:421
+#: includes/class-admin.php:452
 msgid "Drop your .doruva file here"
 msgstr ""
 
-#: includes/class-admin.php:422
+#: includes/class-admin.php:453
 msgid "or click to browse — any size, uploaded in small chunks"
 msgstr ""
 
-#: includes/class-admin.php:429
+#: includes/class-admin.php:460
 msgid "Cancel upload"
 msgstr ""
 
-#: includes/class-admin.php:431
+#: includes/class-admin.php:462
 msgid "or"
 msgstr ""
 
-#: includes/class-admin.php:434
+#: includes/class-admin.php:465
 msgid "Use an existing backup"
 msgstr ""
 
-#: includes/class-admin.php:436
+#: includes/class-admin.php:467
 msgid "Select a backup…"
 msgstr ""
 
-#: includes/class-admin.php:444
+#: includes/class-admin.php:475
 msgid "Import from URL"
 msgstr ""
 
-#: includes/class-admin.php:447
-#: assets/js/admin.js:938
+#: includes/class-admin.php:478
+#: assets/js/admin.js:968
 msgid "Download"
 msgstr ""
 
-#: includes/class-admin.php:459
+#: includes/class-admin.php:490
 msgid "Overwrite this site?"
 msgstr ""
 
-#: includes/class-admin.php:460
+#: includes/class-admin.php:491
 msgid "The database of this site will be replaced and files from the archive will overwrite existing ones. This cannot be undone without a backup."
 msgstr ""
 
-#: includes/class-admin.php:462
+#: includes/class-admin.php:493
 msgid "I understand and I have a backup of this site (or do not need one)."
 msgstr ""
 
-#: includes/class-admin.php:465
+#: includes/class-admin.php:496
 msgid "Yes, import now"
 msgstr ""
 
-#: includes/class-admin.php:484
+#: includes/class-admin.php:515
 msgid "Create backup"
 msgstr ""
 
 #. translators: %s: folder
-#: includes/class-admin.php:487
+#: includes/class-admin.php:518
 #, php-format
 msgid "Stored on this server in wp-content/%s (protected from direct access)."
 msgstr ""
 
-#: includes/class-admin.php:491
-#: includes/class-admin.php:613
+#: includes/class-admin.php:522
+#: includes/class-admin.php:644
 msgid "Scheduled backups"
 msgstr ""
 
-#: includes/class-admin.php:493
+#: includes/class-admin.php:524
 msgid "Automatic backups are off."
 msgstr ""
 
 #. translators: 1: date, 2: number of backups
-#: includes/class-admin.php:499
+#: includes/class-admin.php:530
 #, php-format
 msgid "Next run: %1$s. Keeping the last %2$d."
 msgstr ""
 
-#: includes/class-admin.php:503
+#: includes/class-admin.php:534
 msgid "Configure"
 msgstr ""
 
-#: includes/class-admin.php:506
+#: includes/class-admin.php:537
 msgid "Emergency restore script"
 msgstr ""
 
-#: includes/class-admin.php:507
+#: includes/class-admin.php:538
 msgid "A standalone installer for when WordPress is gone: upload it with an archive to an empty server, open it in the browser, enter database details and it restores the site and replaces URLs."
 msgstr ""
 
-#: includes/class-admin.php:508
+#: includes/class-admin.php:539
 msgid "Generate restore script"
 msgstr ""
 
-#: includes/class-admin.php:524
+#: includes/class-admin.php:555
 msgid "WP_HOME or WP_SITEURL is defined in wp-config.php."
 msgstr ""
 
 #. translators: 1: address stored in the database, 2: address of the current request
-#: includes/class-admin.php:528
+#: includes/class-admin.php:559
 #, php-format
 msgid "The database stores %1$s, but you are connected through %2$s. Both addresses are recorded in the archive and both will be replaced during the migration."
 msgstr ""
 
-#: includes/class-admin.php:562
+#: includes/class-admin.php:593
 msgid "Serialization-safe search and replace in this site's database. Always start with a dry run."
 msgstr ""
 
-#: includes/class-admin.php:564
+#: includes/class-admin.php:595
 msgid "Add another pair"
 msgstr ""
 
-#: includes/class-admin.php:567
+#: includes/class-admin.php:598
 msgid "Smart URL & path mode"
 msgstr ""
 
-#: includes/class-admin.php:567
+#: includes/class-admin.php:598
 msgid "For URLs also replaces http/https, //, www, JSON-escaped and URL-encoded variants. For paths, both slash styles."
 msgstr ""
 
-#: includes/class-admin.php:568
+#: includes/class-admin.php:599
 msgid "Case-insensitive"
 msgstr ""
 
-#: includes/class-admin.php:572
+#: includes/class-admin.php:603
 #: assets/js/admin.js:207
-#: assets/js/admin.js:581
+#: assets/js/admin.js:587
 msgid "Tables"
 msgstr ""
 
-#: includes/class-admin.php:573
+#: includes/class-admin.php:604
 msgid "Select all"
 msgstr ""
 
-#: includes/class-admin.php:573
+#: includes/class-admin.php:604
 msgid "Select none"
 msgstr ""
 
-#: includes/class-admin.php:577
+#: includes/class-admin.php:608
 msgid "Dry run (preview)"
 msgstr ""
 
-#: includes/class-admin.php:578
+#: includes/class-admin.php:609
 msgid "Replace now"
 msgstr ""
 
-#: includes/class-admin.php:580
+#: includes/class-admin.php:611
 msgid "\"Replace now\" becomes available after a dry run with the same settings."
 msgstr ""
 
-#: includes/class-admin.php:583
+#: includes/class-admin.php:614
 msgid "Examples"
 msgstr ""
 
-#: includes/class-admin.php:585
+#: includes/class-admin.php:616
 msgid "HTTP → HTTPS"
 msgstr ""
 
-#: includes/class-admin.php:586
+#: includes/class-admin.php:617
 msgid "Subfolder → root"
 msgstr ""
 
-#: includes/class-admin.php:587
+#: includes/class-admin.php:618
 msgid "Server path"
 msgstr ""
 
-#: includes/class-admin.php:589
+#: includes/class-admin.php:620
 msgid "Serialized PHP data is rewritten with correct string lengths. Values that cannot be processed safely are left untouched and counted as skipped."
 msgstr ""
 
-#: includes/class-admin.php:604
+#: includes/class-admin.php:635
 msgid "Skip themes"
 msgstr ""
 
-#: includes/class-admin.php:605
+#: includes/class-admin.php:636
 msgid "Skip plugins"
 msgstr ""
 
-#: includes/class-admin.php:616
+#: includes/class-admin.php:647
 msgid "Frequency"
 msgstr ""
 
-#: includes/class-admin.php:620
+#: includes/class-admin.php:651
 msgid "Off"
 msgstr ""
 
-#: includes/class-admin.php:621
+#: includes/class-admin.php:652
 msgid "Daily"
 msgstr ""
 
-#: includes/class-admin.php:622
+#: includes/class-admin.php:653
 msgid "Weekly"
 msgstr ""
 
-#: includes/class-admin.php:623
+#: includes/class-admin.php:654
 msgid "Monthly"
 msgstr ""
 
-#: includes/class-admin.php:631
+#: includes/class-admin.php:662
 msgid "Time of day"
 msgstr ""
 
-#: includes/class-admin.php:639
+#: includes/class-admin.php:670
 msgid "Keep last"
 msgstr ""
 
-#: includes/class-admin.php:644
+#: includes/class-admin.php:675
 msgid "Scheduled backups exclude"
 msgstr ""
 
-#: includes/class-admin.php:652
+#: includes/class-admin.php:683
 msgid "Scheduled backups run through WP-Cron, which needs visitors (or a real cron job calling wp-cron.php) to trigger."
 msgstr ""
 
-#: includes/class-admin.php:657
+#: includes/class-admin.php:688
 msgid "Allow import from a URL"
 msgstr ""
 
-#: includes/class-admin.php:657
+#: includes/class-admin.php:688
 msgid "Off by default. When on, administrators can download an archive from a public URL directly to this server."
 msgstr ""
 
-#: includes/class-admin.php:660
+#: includes/class-admin.php:691
 msgid "Performance"
 msgstr ""
 
-#: includes/class-admin.php:662
+#: includes/class-admin.php:693
 msgid "Seconds of work per request"
 msgstr ""
 
-#: includes/class-admin.php:664
+#: includes/class-admin.php:695
 msgid "Lower this on hosts with strict timeouts (e.g. 5). Higher values are slightly faster."
 msgstr ""
 
-#: includes/class-admin.php:667
+#: includes/class-admin.php:698
 msgid "Uninstall"
 msgstr ""
 
-#: includes/class-admin.php:669
+#: includes/class-admin.php:700
 msgid "Delete all backup archives when the plugin is deleted"
 msgstr ""
 
-#: includes/class-admin.php:669
+#: includes/class-admin.php:700
 msgid "Settings are always removed. Archives are kept unless this is on."
 msgstr ""
 
-#: includes/class-admin.php:671
+#: includes/class-admin.php:702
 msgid "Save settings"
 msgstr ""
 
-#: includes/class-admin.php:686
+#: includes/class-admin.php:717
 msgid "Move a site in four steps"
 msgstr ""
 
-#: includes/class-admin.php:688
+#: includes/class-admin.php:719
 msgid "Export the source site."
 msgstr ""
 
-#: includes/class-admin.php:688
+#: includes/class-admin.php:719
 msgid "Doruva Migrate > Export > Export site, then download the .doruva file."
 msgstr ""
 
-#: includes/class-admin.php:689
+#: includes/class-admin.php:720
 msgid "Install WordPress on the destination"
 msgstr ""
 
-#: includes/class-admin.php:689
+#: includes/class-admin.php:720
 msgid "and activate Doruva Migrate there."
 msgstr ""
 
-#: includes/class-admin.php:690
+#: includes/class-admin.php:721
 msgid "Import the archive."
 msgstr ""
 
-#: includes/class-admin.php:690
+#: includes/class-admin.php:721
 msgid "Review the URL mapping and confirm. Uploads of any size work."
 msgstr ""
 
-#: includes/class-admin.php:691
+#: includes/class-admin.php:722
 msgid "Log in with the source site's credentials."
 msgstr ""
 
-#: includes/class-admin.php:691
+#: includes/class-admin.php:722
 msgid "Users come from the archive, so your old password applies."
 msgstr ""
 
-#: includes/class-admin.php:695
+#: includes/class-admin.php:726
 msgid "What is replaced automatically"
 msgstr ""
 
-#: includes/class-admin.php:697
+#: includes/class-admin.php:728
 msgid "Site and home URL in every variant: http/https, with or without www, protocol-relative //, JSON-escaped (Elementor, blocks), URL-encoded and double-encoded."
 msgstr ""
 
-#: includes/class-admin.php:698
+#: includes/class-admin.php:729
 msgid "Absolute server paths (ABSPATH, wp-content, uploads) with forward and back slashes."
 msgstr ""
 
-#: includes/class-admin.php:699
+#: includes/class-admin.php:730
 msgid "Serialized PHP data is rewritten with correct string lengths; objects are never instantiated."
 msgstr ""
 
-#: includes/class-admin.php:700
+#: includes/class-admin.php:731
 msgid "Table prefix including user roles and user capabilities keys."
 msgstr ""
 
-#: includes/class-admin.php:701
+#: includes/class-admin.php:732
 msgid "Not changed: base64 encoded data and root-relative links (e.g. \"/old-subfolder/page\")."
 msgstr ""
 
-#: includes/class-admin.php:705
+#: includes/class-admin.php:736
 msgid "WP-CLI"
 msgstr ""
 
-#: includes/class-admin.php:712
+#: includes/class-admin.php:743
 msgid "Frequently asked"
 msgstr ""
 
-#: includes/class-admin.php:713
+#: includes/class-admin.php:744
 msgid "I was logged out after the import"
 msgstr ""
 
-#: includes/class-admin.php:713
+#: includes/class-admin.php:744
 msgid "That is expected: the user table now comes from the archive. Log in with a username and password of the source site."
 msgstr ""
 
-#: includes/class-admin.php:714
+#: includes/class-admin.php:745
 msgid "Links return 404 after the import"
 msgstr ""
 
-#: includes/class-admin.php:714
+#: includes/class-admin.php:745
 msgid "Permalinks are regenerated automatically. On nginx make sure the server configuration passes requests to index.php. Visiting Settings > Permalinks and saving once also helps."
 msgstr ""
 
-#: includes/class-admin.php:715
+#: includes/class-admin.php:746
 msgid "Does it support multisite?"
 msgstr ""
 
-#: includes/class-admin.php:715
+#: includes/class-admin.php:746
 msgid "Not in version 1.0. Multisite networks are refused with a clear message."
 msgstr ""
 
-#: includes/class-admin.php:716
+#: includes/class-admin.php:747
 msgid "Can I move between MySQL and SQLite?"
 msgstr ""
 
-#: includes/class-admin.php:716
+#: includes/class-admin.php:747
 msgid "Yes, for WordPress core tables and typical plugin tables. The dump uses MySQL syntax which the SQLite Database Integration plugin translates. Check plugin specific tables after such a move."
 msgstr ""
 
-#: includes/class-admin.php:720
+#: includes/class-admin.php:751
 msgid "System information"
 msgstr ""
 
-#: includes/class-admin.php:722
+#: includes/class-admin.php:753
 msgid "Site URL"
 msgstr ""
 
-#: includes/class-admin.php:723
+#: includes/class-admin.php:754
 msgid "Home URL"
 msgstr ""
 
-#: includes/class-admin.php:724
-#: assets/js/admin.js:582
+#: includes/class-admin.php:755
+#: assets/js/admin.js:588
 msgid "WordPress"
 msgstr ""
 
-#: includes/class-admin.php:725
-#: assets/js/admin.js:585
+#: includes/class-admin.php:756
+#: assets/js/admin.js:591
 msgid "Table prefix"
 msgstr ""
 
@@ -815,37 +829,37 @@ msgstr ""
 msgid "The imported database was written for %s. That address is replaced as well."
 msgstr ""
 
-#: includes/class-import-job.php:691
+#: includes/class-import-job.php:741
 msgid "The archive database does not contain the WordPress core tables (options, users, usermeta). Nothing was changed in the database."
 msgstr ""
 
-#: includes/class-import-job.php:797
+#: includes/class-import-job.php:848
 msgid "The database was upgraded to this WordPress version."
 msgstr ""
 
-#: includes/class-import-job.php:813
+#: includes/class-import-job.php:864
 msgid "This server runs nginx: make sure the site configuration contains \"try_files $uri $uri/ /index.php?$args;\" so pretty permalinks work."
 msgstr ""
 
-#: includes/class-import-job.php:815
+#: includes/class-import-job.php:866
 msgid "Apache mod_rewrite was not detected. Re-save Settings > Permalinks if links return 404."
 msgstr ""
 
-#: includes/class-import-job.php:819
+#: includes/class-import-job.php:870
 msgid ".htaccess is not writable. Copy the rewrite rules from Settings > Permalinks."
 msgstr ""
 
-#: includes/class-import-job.php:827
+#: includes/class-import-job.php:878
 msgid "Elementor CSS cache was regenerated."
 msgstr ""
 
 #. translators: %d: number of files
-#: includes/class-import-job.php:929
+#: includes/class-import-job.php:981
 #, php-format
 msgid "Import cancelled. The database was not changed. %d files had already been restored and were kept."
 msgstr ""
 
-#: includes/class-import-job.php:930
+#: includes/class-import-job.php:982
 msgid "Import cancelled. Nothing was changed on this site."
 msgstr ""
 
@@ -948,8 +962,8 @@ msgid "Imports need to write themes, plugins and uploads."
 msgstr ""
 
 #: includes/class-preflight.php:155
-#: assets/js/admin.js:570
-#: assets/js/admin.js:584
+#: assets/js/admin.js:576
+#: assets/js/admin.js:590
 msgid "Database"
 msgstr ""
 
@@ -991,21 +1005,21 @@ msgstr ""
 msgid "Select at least one table."
 msgstr ""
 
-#: includes/class-rest.php:274
-#: includes/class-rest.php:288
-#: includes/class-rest.php:303
+#: includes/class-rest.php:324
+#: includes/class-rest.php:338
+#: includes/class-rest.php:353
 msgid "Job not found."
 msgstr ""
 
-#: includes/class-rest.php:306
+#: includes/class-rest.php:356
 msgid "This job can no longer be cancelled: the new database is already active. Let it finish."
 msgstr ""
 
-#: includes/class-rest.php:361
+#: includes/class-rest.php:411
 msgid "Backup not found or could not be deleted."
 msgstr ""
 
-#: includes/class-rest.php:398
+#: includes/class-rest.php:448
 msgid "Please confirm that this site will be overwritten."
 msgstr ""
 
@@ -1042,7 +1056,7 @@ msgid "This server"
 msgstr ""
 
 #: includes/class-uploader.php:44
-#: assets/js/admin.js:500
+#: assets/js/admin.js:506
 msgid "Please choose a .doruva archive created by Doruva Migrate."
 msgstr ""
 
@@ -1111,12 +1125,12 @@ msgid "Searching the database"
 msgstr ""
 
 #: assets/js/admin.js:205
-#: assets/js/admin.js:580
+#: assets/js/admin.js:586
 msgid "Files"
 msgstr ""
 
 #: assets/js/admin.js:206
-#: assets/js/admin.js:579
+#: assets/js/admin.js:585
 msgid "Archive size"
 msgstr ""
 
@@ -1129,7 +1143,7 @@ msgid "SQL statements"
 msgstr ""
 
 #: assets/js/admin.js:211
-#: assets/js/admin.js:872
+#: assets/js/admin.js:902
 msgid "Replacements"
 msgstr ""
 
@@ -1162,404 +1176,420 @@ msgstr ""
 msgid "Cancelling…"
 msgstr ""
 
-#: assets/js/admin.js:297
+#: assets/js/admin.js:303
 #, js-format
 msgid "Connection problem, retrying (%d)…"
 msgstr ""
 
-#: assets/js/admin.js:310
+#: assets/js/admin.js:316
 msgid "Find, e.g. http://old-site.test"
 msgstr ""
 
-#: assets/js/admin.js:310
+#: assets/js/admin.js:316
 msgid "Find"
 msgstr ""
 
-#: assets/js/admin.js:312
+#: assets/js/admin.js:318
 msgid "Replace with"
 msgstr ""
 
-#: assets/js/admin.js:313
+#: assets/js/admin.js:319
 msgid "Remove"
 msgstr ""
 
-#: assets/js/admin.js:351
+#: assets/js/admin.js:357
 msgid "Some checks failed. The export may not complete; see the hints above."
 msgstr ""
 
-#: assets/js/admin.js:407
+#: assets/js/admin.js:413
 msgid "The export failed."
 msgstr ""
 
-#: assets/js/admin.js:454
+#: assets/js/admin.js:460
 msgid "Export complete"
 msgstr ""
 
-#: assets/js/admin.js:455
+#: assets/js/admin.js:461
 #, js-format
 msgid "%1$s · %2$s files · %3$s tables · %4$s"
 msgstr ""
 
-#: assets/js/admin.js:460
+#: assets/js/admin.js:466
 msgid "Download archive"
 msgstr ""
 
-#: assets/js/admin.js:461
+#: assets/js/admin.js:467
 msgid "Go to backups"
 msgstr ""
 
-#: assets/js/admin.js:512
+#: assets/js/admin.js:518
 msgid "Upload cancelled."
 msgstr ""
 
-#: assets/js/admin.js:514
+#: assets/js/admin.js:520
 msgid "Validating archive…"
 msgstr ""
 
-#: assets/js/admin.js:523
+#: assets/js/admin.js:529
 #, js-format
 msgid "%1$s of %2$s · %3$s/s · ~%4$s left"
 msgstr ""
 
-#: assets/js/admin.js:562
+#: assets/js/admin.js:568
 msgid "Review before importing"
 msgstr ""
 
-#: assets/js/admin.js:564
+#: assets/js/admin.js:570
 msgid "From"
 msgstr ""
 
-#: assets/js/admin.js:566
+#: assets/js/admin.js:572
 msgid "To this site"
 msgstr ""
 
-#: assets/js/admin.js:570
-#: assets/js/admin.js:919
+#: assets/js/admin.js:576
+#: assets/js/admin.js:949
 msgid "Media"
 msgstr ""
 
-#: assets/js/admin.js:570
-#: assets/js/admin.js:920
+#: assets/js/admin.js:576
+#: assets/js/admin.js:950
 msgid "Themes"
 msgstr ""
 
-#: assets/js/admin.js:570
-#: assets/js/admin.js:921
+#: assets/js/admin.js:576
+#: assets/js/admin.js:951
 msgid "Plugins"
 msgstr ""
 
-#: assets/js/admin.js:573
+#: assets/js/admin.js:579
 msgid "Encrypted"
 msgstr ""
 
-#: assets/js/admin.js:578
+#: assets/js/admin.js:584
 msgid "Created"
 msgstr ""
 
-#: assets/js/admin.js:583
+#: assets/js/admin.js:589
 msgid "PHP"
 msgstr ""
 
-#: assets/js/admin.js:592
+#: assets/js/admin.js:598
 msgid "Will be replaced automatically (all variants)"
 msgstr ""
 
-#: assets/js/admin.js:600
+#: assets/js/admin.js:606
 msgid "Archive password"
 msgstr ""
 
-#: assets/js/admin.js:603
+#: assets/js/admin.js:609
 msgid "Advanced"
 msgstr ""
 
-#: assets/js/admin.js:604
+#: assets/js/admin.js:610
 msgid "Continue when single rows fail to import (not recommended)"
 msgstr ""
 
-#: assets/js/admin.js:606
+#: assets/js/admin.js:612
 msgid "Import this archive"
 msgstr ""
 
-#: assets/js/admin.js:619
+#: assets/js/admin.js:625
 #, js-format
 msgid "Target: %s"
 msgstr ""
 
-#: assets/js/admin.js:654
+#: assets/js/admin.js:665
 msgid "The import failed."
 msgstr ""
 
-#: assets/js/admin.js:668
+#: assets/js/admin.js:679
 msgid "Start over"
 msgstr ""
 
-#: assets/js/admin.js:678
-#, js-format
-msgid "%1$s → %2$s, %3$s replacements in %4$s tables"
-msgstr ""
-
-#: assets/js/admin.js:679
-#, js-format
-msgid "%1$s replacements in %2$s tables"
-msgstr ""
-
-#: assets/js/admin.js:681
-msgid "Site imported successfully"
-msgstr ""
-
-#: assets/js/admin.js:683
-#, js-format
-msgid "%1$s files restored · %2$s tables imported · %3$s"
-msgstr ""
-
 #: assets/js/admin.js:687
-msgid "Log in again"
+msgid "Site imported"
 msgstr ""
 
 #: assets/js/admin.js:688
-msgid "You were logged out because the user accounts now come from the imported site. Use a username and password of the SOURCE site."
+msgid "Files and database are in place and the imported site is active. Only the last clean-up step (permalinks and caches) is left."
 msgstr ""
 
 #: assets/js/admin.js:690
-msgid "Log in"
-msgstr ""
-
-#: assets/js/admin.js:691
-#: assets/js/admin.js:695
-msgid "View site"
-msgstr ""
-
-#: assets/js/admin.js:700
-msgid "What was replaced"
-msgstr ""
-
-#: assets/js/admin.js:707
 #, js-format
-msgid "%d values could not be processed safely (custom serialized objects) and were left unchanged."
+msgid "A plugin of the imported site blocked the last request: \"%s\". Log in and the step finishes automatically. If links return 404, re-save Settings > Permalinks."
+msgstr ""
+
+#: assets/js/admin.js:692
+#: assets/js/admin.js:717
+msgid "Log in again"
+msgstr ""
+
+#: assets/js/admin.js:693
+#: assets/js/admin.js:718
+msgid "You were logged out because the user accounts now come from the imported site. Use a username and password of the SOURCE site."
+msgstr ""
+
+#: assets/js/admin.js:695
+#: assets/js/admin.js:720
+msgid "Log in"
 msgstr ""
 
 #: assets/js/admin.js:708
 #, js-format
+msgid "%1$s → %2$s, %3$s replacements in %4$s tables"
+msgstr ""
+
+#: assets/js/admin.js:709
+#, js-format
+msgid "%1$s replacements in %2$s tables"
+msgstr ""
+
+#: assets/js/admin.js:711
+msgid "Site imported successfully"
+msgstr ""
+
+#: assets/js/admin.js:713
+#, js-format
+msgid "%1$s files restored · %2$s tables imported · %3$s"
+msgstr ""
+
+#: assets/js/admin.js:721
+#: assets/js/admin.js:725
+msgid "View site"
+msgstr ""
+
+#: assets/js/admin.js:730
+msgid "What was replaced"
+msgstr ""
+
+#: assets/js/admin.js:737
+#, js-format
+msgid "%d values could not be processed safely (custom serialized objects) and were left unchanged."
+msgstr ""
+
+#: assets/js/admin.js:738
+#, js-format
 msgid "%d files could not be written. Check folder permissions."
 msgstr ""
 
-#: assets/js/admin.js:764
+#: assets/js/admin.js:794
 msgid "Old address"
 msgstr ""
 
-#: assets/js/admin.js:765
+#: assets/js/admin.js:795
 msgid "Rows left"
 msgstr ""
 
-#: assets/js/admin.js:766
+#: assets/js/admin.js:796
 msgid "Where"
 msgstr ""
 
-#: assets/js/admin.js:773
+#: assets/js/admin.js:803
 #, js-format
 msgid "%1$s appears in %2$s post addresses (%3$s%%) but is not an address of the source site."
 msgstr ""
 
-#: assets/js/admin.js:779
+#: assets/js/admin.js:809
 msgid "Check after the migration"
 msgstr ""
 
-#: assets/js/admin.js:782
+#: assets/js/admin.js:812
 #, js-format
 msgid "%s rows still contain an old address. One more replacement fixes them."
 msgstr ""
 
-#: assets/js/admin.js:784
+#: assets/js/admin.js:814
 msgid "No old address is left in post content, GUIDs, post meta or options."
 msgstr ""
 
-#: assets/js/admin.js:790
+#: assets/js/admin.js:820
 msgid "Log in and fix the remaining addresses"
 msgstr ""
 
-#: assets/js/admin.js:790
+#: assets/js/admin.js:820
 msgid "Log in and review these addresses"
 msgstr ""
 
-#: assets/js/admin.js:791
+#: assets/js/admin.js:821
 msgid "Fix the remaining addresses"
 msgstr ""
 
-#: assets/js/admin.js:791
+#: assets/js/admin.js:821
 msgid "Review these addresses"
 msgstr ""
 
-#: assets/js/admin.js:803
+#: assets/js/admin.js:833
 msgid "Check after the last import"
 msgstr ""
 
-#: assets/js/admin.js:805
+#: assets/js/admin.js:835
 #, js-format
 msgid "%s rows still contain an old address of the source site."
 msgstr ""
 
-#: assets/js/admin.js:809
+#: assets/js/admin.js:839
 msgid "Other addresses found in the content (replaced only if you tick them)"
 msgstr ""
 
-#: assets/js/admin.js:819
+#: assets/js/admin.js:849
 msgid "Replace the remaining addresses now"
 msgstr ""
 
-#: assets/js/admin.js:820
+#: assets/js/admin.js:850
 msgid "Dismiss"
 msgstr ""
 
-#: assets/js/admin.js:835
-#: assets/js/admin.js:1043
+#: assets/js/admin.js:865
+#: assets/js/admin.js:1073
 msgid "Replace now? This changes the database immediately. Make sure you have a backup."
 msgstr ""
 
-#: assets/js/admin.js:839
-#: assets/js/admin.js:1049
+#: assets/js/admin.js:869
+#: assets/js/admin.js:1079
 msgid "Replacing"
 msgstr ""
 
-#: assets/js/admin.js:850
-#: assets/js/admin.js:1061
+#: assets/js/admin.js:880
+#: assets/js/admin.js:1091
 #, js-format
 msgid "%1$s replacements in %2$s rows across %3$s tables."
 msgstr ""
 
-#: assets/js/admin.js:870
+#: assets/js/admin.js:900
 msgid "Replacements per table and column"
 msgstr ""
 
-#: assets/js/admin.js:872
+#: assets/js/admin.js:902
 msgid "Table"
 msgstr ""
 
-#: assets/js/admin.js:872
+#: assets/js/admin.js:902
 msgid "Column"
 msgstr ""
 
-#: assets/js/admin.js:896
+#: assets/js/admin.js:926
 msgid "No backups yet"
 msgstr ""
 
-#: assets/js/admin.js:897
+#: assets/js/admin.js:927
 msgid "Create your first backup from the Export screen. It will appear here."
 msgstr ""
 
-#: assets/js/admin.js:906
+#: assets/js/admin.js:936
 msgid "Backup"
 msgstr ""
 
-#: assets/js/admin.js:907
+#: assets/js/admin.js:937
 msgid "Contents"
 msgstr ""
 
-#: assets/js/admin.js:908
+#: assets/js/admin.js:938
 msgid "Size"
 msgstr ""
 
-#: assets/js/admin.js:909
+#: assets/js/admin.js:939
 msgid "Actions"
 msgstr ""
 
-#: assets/js/admin.js:918
+#: assets/js/admin.js:948
 msgid "DB"
 msgstr ""
 
-#: assets/js/admin.js:922
+#: assets/js/admin.js:952
 msgid "Scheduled"
 msgstr ""
 
-#: assets/js/admin.js:922
+#: assets/js/admin.js:952
 msgid "Uploaded"
 msgstr ""
 
-#: assets/js/admin.js:922
+#: assets/js/admin.js:952
 msgid "Manual"
 msgstr ""
 
-#: assets/js/admin.js:933
+#: assets/js/admin.js:963
 msgid "Invalid archive"
 msgstr ""
 
-#: assets/js/admin.js:939
+#: assets/js/admin.js:969
 msgid "Restore"
 msgstr ""
 
-#: assets/js/admin.js:940
+#: assets/js/admin.js:970
 msgid "Rename"
 msgstr ""
 
-#: assets/js/admin.js:941
+#: assets/js/admin.js:971
 msgid "Delete"
 msgstr ""
 
-#: assets/js/admin.js:947
+#: assets/js/admin.js:977
 msgid "Save"
 msgstr ""
 
-#: assets/js/admin.js:959
+#: assets/js/admin.js:989
 #, js-format
 msgid "Delete %s permanently? This cannot be undone."
 msgstr ""
 
-#: assets/js/admin.js:974
+#: assets/js/admin.js:1004
 msgid "One-time password"
 msgstr ""
 
-#: assets/js/admin.js:976
+#: assets/js/admin.js:1006
 msgid "One-time password (shown only once)"
 msgstr ""
 
-#: assets/js/admin.js:977
+#: assets/js/admin.js:1007
 msgid "Copy"
-msgstr ""
-
-#: assets/js/admin.js:979
-#, js-format
-msgid "Download %s"
-msgstr ""
-
-#: assets/js/admin.js:981
-msgid "Upload the script and a .doruva archive to the empty web root of the new server."
-msgstr ""
-
-#: assets/js/admin.js:982
-msgid "Open the script in the browser and enter the password above."
-msgstr ""
-
-#: assets/js/admin.js:983
-msgid "Enter the database details; the script restores everything and deletes itself."
 msgstr ""
 
 #: assets/js/admin.js:1009
 #, js-format
+msgid "Download %s"
+msgstr ""
+
+#: assets/js/admin.js:1011
+msgid "Upload the script and a .doruva archive to the empty web root of the new server."
+msgstr ""
+
+#: assets/js/admin.js:1012
+msgid "Open the script in the browser and enter the password above."
+msgstr ""
+
+#: assets/js/admin.js:1013
+msgid "Enter the database details; the script restores everything and deletes itself."
+msgstr ""
+
+#: assets/js/admin.js:1039
+#, js-format
 msgid "(%1$d of %2$d selected)"
 msgstr ""
 
-#: assets/js/admin.js:1049
+#: assets/js/admin.js:1079
 msgid "Dry run: counting matches"
 msgstr ""
 
-#: assets/js/admin.js:1060
+#: assets/js/admin.js:1090
 msgid "Dry run result"
 msgstr ""
 
-#: assets/js/admin.js:1060
+#: assets/js/admin.js:1090
 msgid "Replacement finished"
 msgstr ""
 
-#: assets/js/admin.js:1061
+#: assets/js/admin.js:1091
 #, js-format
 msgid "%1$s matches in %2$s rows across %3$s tables would be replaced."
 msgstr ""
 
-#: assets/js/admin.js:1062
+#: assets/js/admin.js:1092
 #, js-format
 msgid "%1$s rows scanned · %2$s search variants"
 msgstr ""
 
-#: assets/js/admin.js:1063
+#: assets/js/admin.js:1093
 #, js-format
 msgid "%d values could not be processed safely and are left unchanged."
 msgstr ""

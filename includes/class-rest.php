@@ -24,6 +24,56 @@ class Rest {
 	 */
 	public function register() {
 		add_action( 'rest_api_init', array( $this, 'routes' ) );
+		// After the database swap the plugins of the imported site are active. Some of them
+		// reject REST requests without a login; a request that carries the valid job key
+		// is ours and must still reach the import.
+		add_filter( 'rest_authentication_errors', array( $this, 'allow_job_key' ), PHP_INT_MAX );
+		add_filter( 'rest_pre_dispatch', array( $this, 'allow_job_key_dispatch' ), PHP_INT_MAX, 3 );
+	}
+
+	/**
+	 * Whether a route and key belong to a running, key-authenticated import step.
+	 *
+	 * @param string $route Route, e.g. /doruva-migrate/v1/jobs/abc/step.
+	 * @param string $key   X-Doruva-Key header.
+	 * @return bool
+	 */
+	private static function is_key_request( $route, $key ) {
+		if ( '' === $key || ! preg_match( '#^/' . preg_quote( self::NS, '#' ) . '/jobs/([a-z0-9]{8,40})(?:/step)?/?$#', (string) $route, $m ) ) {
+			return false;
+		}
+		$job = Job::load( $m[1] );
+		return $job && ! empty( $job->data['key_auth'] ) && 'import' === $job->data['type'] && $job->check_key( $key );
+	}
+
+	/**
+	 * Clear authentication errors added by other plugins for our key requests.
+	 *
+	 * @param \WP_Error|null|true $result Result so far.
+	 * @return \WP_Error|null|true
+	 */
+	public function allow_job_key( $result ) {
+		if ( ! is_wp_error( $result ) || empty( $_SERVER['HTTP_X_DORUVA_KEY'] ) ) {
+			return $result;
+		}
+		$route = isset( $GLOBALS['wp']->query_vars['rest_route'] ) ? $GLOBALS['wp']->query_vars['rest_route'] : '';
+		$key   = sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_DORUVA_KEY'] ) );
+		return self::is_key_request( $route, $key ) ? null : $result;
+	}
+
+	/**
+	 * Same for plugins that short-circuit the dispatch.
+	 *
+	 * @param mixed            $result  Response so far.
+	 * @param \WP_REST_Server  $server  Server.
+	 * @param \WP_REST_Request $request Request.
+	 * @return mixed
+	 */
+	public function allow_job_key_dispatch( $result, $server, $request ) {
+		if ( ! is_wp_error( $result ) ) {
+			return $result;
+		}
+		return self::is_key_request( $request->get_route(), (string) $request->get_header( 'x_doruva_key' ) ) ? null : $result;
 	}
 
 	/**
