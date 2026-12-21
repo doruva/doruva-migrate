@@ -4,7 +4,7 @@ Tags: migration, backup, clone, restore, search replace
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,7 +60,7 @@ Serialization-safe search and replace for the current database with a dry run th
 
 = Emergency restore script =
 
-Generate a standalone `doruva-restore-<key>.php`, protected by a one-time password. Upload it with an archive to an empty server, open it in the browser, enter the database details and it restores files and database, replaces URLs and paths, writes `wp-config.php` and deletes itself. Until then it can only be used with the password, and repeated wrong passwords lock it for 15 minutes. Delete the script and the archive yourself if you do not finish a restore. It can unpack WordPress core from the archive (export with "include core" via WP-CLI) or download it from wordpress.org when you tick the option.
+Generate a standalone `doruva-restore-<key>.php`, protected by a one-time password, for when the admin area of a site cannot be reached. Upload it with an archive to the WordPress folder, open it in the browser and it restores files and database with the database settings of the existing `wp-config.php`, replaces URLs and paths and deletes itself. It does not change `wp-config.php` or `.htaccess` and does not download anything. Its progress and the temporary database dump are kept in a protected folder in `wp-content/uploads` that is removed at the end. Until then it can only be used with the password, and repeated wrong passwords lock it for 15 minutes. Delete the script and the archive yourself if you do not finish a restore.
 
 = WP-CLI =
 
@@ -68,7 +68,7 @@ Generate a standalone `doruva-restore-<key>.php`, protected by a one-time passwo
 
 = Privacy =
 
-Doruva Migrate does not contact any external service. Import from a URL is disabled by default and only downloads the URL an administrator enters. The emergency restore script contacts wordpress.org only when you explicitly ask it to download WordPress.
+Doruva Migrate does not contact any external service. Import from a URL is disabled by default and only downloads the URL an administrator enters.
 
 == Installation ==
 
@@ -119,6 +119,14 @@ Yes. It is a simple documented, append-only container (see `includes/engine/clas
 5. Settings: scheduled backups, exclusions and performance.
 
 == Changelog ==
+
+= 1.0.7 =
+* Security: archive paths with "." segments are rejected, so no entry can reach a protected file such as wp-config.php.
+* Security: the emergency restore script keeps its progress and the temporary database dump as non-executable data in a protected folder in wp-content/uploads, removed when the restore ends. The archive key in it is encrypted.
+* Change: the emergency restore script restores over an existing WordPress installation and reads the database settings from its wp-config.php. It no longer writes wp-config.php or .htaccess and no longer downloads WordPress.
+* Change: all database statements run through $wpdb.
+* Change: plugins and themes stored outside wp-content (WP_PLUGIN_DIR, custom theme root) are exported from and restored to their configured folders.
+* Change: translations are delivered by translate.wordpress.org.
 
 = 1.0.6 =
 * Fix: after the database was activated, a security or connector plugin of the imported site could reject the remaining import requests (for example "invalid key" or "not connected" errors) and the import stopped at 97% with an error, although the site had already been moved. Requests that carry the valid one-time import key now reach the import even when another plugin blocks REST requests without a login.

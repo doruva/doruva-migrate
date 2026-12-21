@@ -373,9 +373,21 @@ class Import_Job {
 		if ( 'sqlite' === $t['db_engine'] && ( ( 'plugins' === $cmp[0] && isset( $cmp[1] ) && 'sqlite-database-integration' === $cmp[1] ) || 'database' === $cmp[0] ) ) {
 			return array( 'type' => 'skip' );
 		}
+		// Plugins and themes go to the folders this site is configured with, which
+		// are not always inside wp-content (WP_PLUGIN_DIR, WPMU_PLUGIN_DIR, theme root).
+		$base = wp_normalize_path( untrailingslashit( WP_CONTENT_DIR ) );
+		$dirs = array(
+			'plugins'    => WP_PLUGIN_DIR,
+			'mu-plugins' => WPMU_PLUGIN_DIR,
+			'themes'     => get_theme_root(),
+		);
+		if ( isset( $parts[1] ) && isset( $dirs[ $cmp[0] ] ) ) {
+			$base = wp_normalize_path( untrailingslashit( $dirs[ $cmp[0] ] ) );
+			$rel  = implode( '/', array_slice( $parts, 1 ) );
+		}
 		return array(
 			'type' => 'file',
-			'dest' => wp_normalize_path( untrailingslashit( WP_CONTENT_DIR ) ) . '/' . $rel,
+			'dest' => $base . '/' . $rel,
 		);
 	}
 

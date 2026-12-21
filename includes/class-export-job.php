@@ -182,6 +182,13 @@ class Export_Job {
 		$roots = array();
 		if ( ! $opts['db_only'] ) {
 			$roots['content'] = wp_normalize_path( untrailingslashit( WP_CONTENT_DIR ) );
+			// Plugins and themes can live outside wp-content (WP_PLUGIN_DIR, register_theme_directory).
+			// They are scanned from their real location and stored as content/plugins and content/themes.
+			foreach ( self::extra_roots() as $extra_key => $extra_dir ) {
+				if ( $extra_dir !== $roots['content'] . '/' . $extra_key && is_dir( $extra_dir ) ) {
+					$roots[ $extra_key ] = $extra_dir;
+				}
+			}
 			$uploads          = wp_get_upload_dir();
 			if ( ! $opts['no_media'] && ! empty( $uploads['basedir'] ) && is_dir( $uploads['basedir'] ) ) {
 				$roots['uploads'] = wp_normalize_path( untrailingslashit( $uploads['basedir'] ) );
@@ -238,6 +245,28 @@ class Export_Job {
 	}
 
 	/**
+	 * Configured plugin and theme folders.
+	 *
+	 * @return array Root key => absolute path.
+	 */
+	private static function extra_roots() {
+		return array(
+			'plugins' => wp_normalize_path( untrailingslashit( WP_PLUGIN_DIR ) ),
+			'themes'  => wp_normalize_path( untrailingslashit( get_theme_root() ) ),
+		);
+	}
+
+	/**
+	 * Archive path prefix of a root.
+	 *
+	 * @param string $key Root key.
+	 * @return string
+	 */
+	private static function archive_prefix( $key ) {
+		return in_array( $key, array( 'plugins', 'themes' ), true ) ? 'content/' . $key : $key;
+	}
+
+	/**
 	 * Should a path be excluded.
 	 *
 	 * @param Job    $job    Job.
@@ -248,8 +277,14 @@ class Export_Job {
 	 * @return bool
 	 */
 	private static function excluded( Job $job, $key, $rel, $abs, $is_dir ) {
-		$opts = $job->data['options'];
-		$ctx  = $job->data['ctx'];
+		$opts  = $job->data['options'];
+		$ctx   = $job->data['ctx'];
+		$roots = $job->data['roots'];
+		if ( 'plugins' === $key || 'themes' === $key ) {
+			// Separate plugin/theme roots follow the same rules as wp-content/plugins and wp-content/themes.
+			$rel = $key . '/' . $rel;
+			$key = 'content';
+		}
 		$name = basename( $rel );
 		if ( in_array( $name, self::SKIP_NAMES, true ) ) {
 			return true;
@@ -267,6 +302,9 @@ class Export_Job {
 		if ( 'content' === $key ) {
 			if ( $abs === $ctx['uploads_dir'] ) {
 				return true; // Handled by the uploads root (or excluded with no_media).
+			}
+			if ( 1 === $depth && $is_dir && $abs === $roots['content'] . '/' . $top && isset( $roots[ $top ] ) && in_array( $top, array( 'plugins', 'themes' ), true ) ) {
+				return true; // A stale wp-content/plugins or wp-content/themes; the configured folder is its own root.
 			}
 			if ( 1 === $depth ) {
 				if ( $is_dir && ( in_array( $top, self::FOREIGN_BACKUP_DIRS, true ) || 0 === strpos( $top, 'doruva-migrate-' ) ) ) {
@@ -529,7 +567,7 @@ class Export_Job {
 				continue;
 			}
 			$abs  = $roots[ $parts[0] ] . '/' . $parts[1];
-			$rel  = $parts[0] . '/' . $parts[1];
+			$rel  = self::archive_prefix( $parts[0] ) . '/' . $parts[1];
 			$full = $writer->add_file( $abs, $rel, $deadline );
 			if ( ! $full ) {
 				// Large file continues in the next step; re-read this line then.

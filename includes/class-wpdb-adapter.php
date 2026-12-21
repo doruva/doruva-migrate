@@ -10,18 +10,23 @@ namespace Doruva\Migrate;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Executes the engine's SQL through the active WordPress database connection.
+ * Executes the engine's SQL through $wpdb.
  *
  * A backup/migration tool has to run arbitrary, dynamically generated SQL
  * (CREATE TABLE statements and multi-row INSERTs from the archive), so the
  * queries cannot go through $wpdb->prepare(). All values are escaped by
  * Sql::quote() / Sql::hex() and identifiers by Sql::ident().
  *
- * On MySQL the underlying mysqli link is used directly because wpdb::query()
- * rejects any statement containing bytes that are not valid in the table
- * charset, which would silently drop rows during a restore. On SQLite the
- * driver of the SQLite Database Integration plugin is used for the same
- * reason when it is available.
+ * wpdb::query() checks every non-ASCII statement against the charset of the
+ * table it writes to and refuses it when the table does not exist yet (CREATE
+ * TABLE of a restored table) or when a value is not valid in that charset,
+ * which would silently drop rows during a restore. While one of our own
+ * statements runs, the core "pre_get_table_charset" filter reports "binary",
+ * which is how wpdb is told that the statement must be sent unchanged. The
+ * filter is removed right after the statement.
+ *
+ * On SQLite the driver of the SQLite Database Integration plugin is used for
+ * the same reason when it is available.
  */
 class Wpdb_Adapter implements Db_Adapter {
 
@@ -63,17 +68,12 @@ class Wpdb_Adapter implements Db_Adapter {
 	}
 
 	/**
-	 * Native mysqli link when available.
+	 * Charset reported to wpdb while our statements run.
 	 *
-	 * @return \mysqli|null
+	 * @return string
 	 */
-	private function mysqli() {
-		global $wpdb;
-		if ( 'mysql' !== $this->engine() ) {
-			return null;
-		}
-		$dbh = $wpdb->dbh;
-		return ( $dbh instanceof \mysqli ) ? $dbh : null;
+	public static function raw_charset() {
+		return 'binary';
 	}
 
 	/**
@@ -95,31 +95,41 @@ class Wpdb_Adapter implements Db_Adapter {
 	}
 
 	/**
+	 * Run a statement through $wpdb.
+	 *
+	 * @param string $sql     SQL.
+	 * @param bool   $results Return rows.
+	 * @return array|bool Rows, true, or false on error.
+	 */
+	private function wpdb_run( $sql, $results ) {
+		global $wpdb;
+		$suppress = $wpdb->suppress_errors( true );
+		add_filter( 'pre_get_table_charset', array( __CLASS__, 'raw_charset' ), 999 );
+		try {
+			if ( $results ) {
+				$out = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Generated migration SQL, escaped by Sql::quote() / Sql::ident().
+				$out = $wpdb->last_error ? false : ( is_array( $out ) ? $out : array() );
+			} else {
+				$out = false !== $wpdb->query( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Generated migration SQL, escaped by Sql::quote() / Sql::ident().
+			}
+		} finally {
+			remove_filter( 'pre_get_table_charset', array( __CLASS__, 'raw_charset' ), 999 );
+			$wpdb->suppress_errors( $suppress );
+		}
+		if ( false === $out ) {
+			$this->error = '' !== (string) $wpdb->last_error ? (string) $wpdb->last_error : __( 'The database rejected a statement.', 'doruva-migrate' );
+		}
+		return $out;
+	}
+
+	/**
 	 * {@inheritdoc}
 	 *
 	 * @param string $sql SQL.
 	 */
 	public function query( $sql ) {
-		global $wpdb;
 		$this->error = '';
-		$link        = $this->mysqli();
-		if ( $link ) {
-			try {
-				$ok = mysqli_query( $link, $sql ); // phpcs:ignore WordPress.DB.RestrictedFunctions.mysql_mysqli_query
-			} catch ( \Throwable $e ) {
-				$this->error = $e->getMessage();
-				return false;
-			}
-			if ( false === $ok ) {
-				$this->error = mysqli_error( $link ); // phpcs:ignore WordPress.DB.RestrictedFunctions.mysql_mysqli_error
-				return false;
-			}
-			if ( $ok instanceof \mysqli_result ) {
-				mysqli_free_result( $ok ); // phpcs:ignore WordPress.DB.RestrictedFunctions.mysql_mysqli_free_result
-			}
-			return true;
-		}
-		$driver = $this->sqlite_driver();
+		$driver      = $this->sqlite_driver();
 		if ( $driver ) {
 			try {
 				$stmt = $driver->query( $sql );
@@ -132,12 +142,7 @@ class Wpdb_Adapter implements Db_Adapter {
 				return false;
 			}
 		}
-		$res = $wpdb->query( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter
-		if ( false === $res ) {
-			$this->error = $wpdb->last_error;
-			return false;
-		}
-		return true;
+		return $this->wpdb_run( $sql, false );
 	}
 
 	/**
@@ -146,28 +151,8 @@ class Wpdb_Adapter implements Db_Adapter {
 	 * @param string $sql SQL.
 	 */
 	public function get_results( $sql ) {
-		global $wpdb;
 		$this->error = '';
-		$link        = $this->mysqli();
-		if ( $link ) {
-			try {
-				$res = mysqli_query( $link, $sql ); // phpcs:ignore WordPress.DB.RestrictedFunctions.mysql_mysqli_query
-			} catch ( \Throwable $e ) {
-				$this->error = $e->getMessage();
-				return false;
-			}
-			if ( false === $res ) {
-				$this->error = mysqli_error( $link ); // phpcs:ignore WordPress.DB.RestrictedFunctions.mysql_mysqli_error
-				return false;
-			}
-			if ( true === $res ) {
-				return array();
-			}
-			$rows = mysqli_fetch_all( $res, MYSQLI_ASSOC ); // phpcs:ignore WordPress.DB.RestrictedFunctions.mysql_mysqli_fetch_all
-			mysqli_free_result( $res ); // phpcs:ignore WordPress.DB.RestrictedFunctions.mysql_mysqli_free_result
-			return $rows;
-		}
-		$driver = $this->sqlite_driver();
+		$driver      = $this->sqlite_driver();
 		if ( $driver ) {
 			try {
 				$stmt = $driver->query( $sql, constant( 'PDO::FETCH_ASSOC' ) );
@@ -181,12 +166,7 @@ class Wpdb_Adapter implements Db_Adapter {
 				return false;
 			}
 		}
-		$rows = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
-		if ( $wpdb->last_error ) {
-			$this->error = $wpdb->last_error;
-			return false;
-		}
-		return is_array( $rows ) ? $rows : array();
+		return $this->wpdb_run( $sql, true );
 	}
 
 	/**

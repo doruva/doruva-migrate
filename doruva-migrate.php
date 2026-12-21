@@ -3,7 +3,7 @@
  * Plugin Name:       Doruva Migrate
  * Plugin URI:        https://github.com/doruva/doruva-migrate
  * Description:       Backup and one-click migration for WordPress. Export the whole site into a single streamable archive, import it anywhere and let the smart URL and path replacement do the rest.
- * Version:           1.0.6
+ * Version:           1.0.7
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Doruva
@@ -11,14 +11,13 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       doruva-migrate
- * Domain Path:       /languages
  *
  * @package Doruva\Migrate
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DORUVA_MIG_VERSION', '1.0.6' );
+define( 'DORUVA_MIG_VERSION', '1.0.7' );
 define( 'DORUVA_MIG_FILE', __FILE__ );
 define( 'DORUVA_MIG_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DORUVA_MIG_URL', plugin_dir_url( __FILE__ ) );
@@ -48,28 +47,3 @@ register_activation_hook( __FILE__, array( 'Doruva\\Migrate\\Plugin', 'activate'
 register_deactivation_hook( __FILE__, array( 'Doruva\\Migrate\\Plugin', 'deactivate' ) );
 
 add_action( 'plugins_loaded', array( 'Doruva\\Migrate\\Plugin', 'instance' ) );
-
-/*
- * Bundled translations (Turkish) for just-in-time loading. Language packs
- * from wordpress.org in wp-content/languages take precedence when present.
- */
-add_filter(
-	'lang_dir_for_domain',
-	static function ( $path, $domain ) {
-		if ( 'doruva-migrate' === $domain && ! $path ) {
-			return DORUVA_MIG_DIR . 'languages/';
-		}
-		return $path;
-	},
-	10,
-	2
-);
-add_action(
-	'init',
-	static function () {
-		// WordPress < 6.6 has no lang_dir_for_domain filter.
-		if ( version_compare( get_bloginfo( 'version' ), '6.6', '<' ) && ! is_textdomain_loaded( 'doruva-migrate' ) ) {
-			load_textdomain( 'doruva-migrate', DORUVA_MIG_DIR . 'languages/doruva-migrate-' . determine_locale() . '.mo' );
-		}
-	}
-);

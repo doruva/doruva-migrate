@@ -129,7 +129,7 @@ class Admin {
 		}
 		wp_enqueue_style( 'doruva-mig-admin', DORUVA_MIG_URL . 'assets/css/admin.css', array(), DORUVA_MIG_VERSION );
 		wp_enqueue_script( 'doruva-mig-admin', DORUVA_MIG_URL . 'assets/js/admin.js', array( 'wp-i18n' ), DORUVA_MIG_VERSION, true );
-		wp_set_script_translations( 'doruva-mig-admin', 'doruva-migrate', DORUVA_MIG_DIR . 'languages' );
+		wp_set_script_translations( 'doruva-mig-admin', 'doruva-migrate' );
 		$config = array(
 			'rest'       => add_query_arg( 'rest_route', '/' . Rest::NS . '/', home_url( '/index.php' ) ),
 			'nonce'      => wp_create_nonce( 'wp_rest' ),
@@ -187,9 +187,6 @@ class Admin {
 		while ( ob_get_level() ) {
 			ob_end_clean();
 		}
-		if ( function_exists( 'set_time_limit' ) ) {
-			@set_time_limit( 0 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, Squiz.PHP.DiscouragedFunctions.Discouraged -- Long running backup step.
-		}
 		nocache_headers();
 		header( 'Content-Type: ' . $type );
 		header( 'Content-Disposition: attachment; filename="' . str_replace( '"', '', $filename ) . '"' );
@@ -217,6 +214,10 @@ class Admin {
 		$path = Storage::path( $name );
 		if ( ! $path ) {
 			wp_die( esc_html__( 'Backup not found.', 'doruva-migrate' ), 404 );
+		}
+		// Only this download needs more time: backup archives can be several gigabytes.
+		if ( function_exists( 'set_time_limit' ) && filesize( $path ) > 64 * MB_IN_BYTES ) {
+			@set_time_limit( 0 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, Squiz.PHP.DiscouragedFunctions.Discouraged -- Streaming a large backup archive.
 		}
 		self::stream( $path, basename( $path ) );
 		exit;
@@ -535,7 +536,7 @@ class Admin {
 				</section>
 				<section class="dmig-card" data-dmig-restore-script>
 					<h2 class="dmig-card-title"><?php esc_html_e( 'Emergency restore script', 'doruva-migrate' ); ?></h2>
-					<p class="dmig-muted"><?php esc_html_e( 'A standalone installer for when WordPress is gone: upload it with an archive to an empty server, open it in the browser, enter database details and it restores the site and replaces URLs.', 'doruva-migrate' ); ?></p>
+					<p class="dmig-muted"><?php esc_html_e( 'A standalone script for when the admin area cannot be reached: upload it with an archive to the WordPress folder, open it in the browser and it restores the site with the database settings of wp-config.php and replaces URLs.', 'doruva-migrate' ); ?></p>
 					<button type="button" class="dmig-btn" data-dmig-generate-script><?php esc_html_e( 'Generate restore script', 'doruva-migrate' ); ?></button>
 					<div data-dmig-script-result hidden></div>
 				</section>

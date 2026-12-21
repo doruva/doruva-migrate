@@ -1008,9 +1008,9 @@
 				) );
 				out.appendChild( h( 'a', { class: 'dmig-btn is-primary', href: r.download_url }, sprintf( __( 'Download %s', 'doruva-migrate' ), r.file_name ) ) );
 				out.appendChild( h( 'ol', { class: 'dmig-steps is-compact' },
-					h( 'li', {}, __( 'Upload the script and a .doruva archive to the empty web root of the new server.', 'doruva-migrate' ) ),
+					h( 'li', {}, __( 'Upload the script and a .doruva archive to the WordPress folder of the site to restore (WordPress must be installed there).', 'doruva-migrate' ) ),
 					h( 'li', {}, __( 'Open the script in the browser and enter the password above.', 'doruva-migrate' ) ),
-					h( 'li', {}, __( 'Enter the database details; the script restores everything and deletes itself.', 'doruva-migrate' ) )
+					h( 'li', {}, __( 'Choose the archive; the script reads the database settings from wp-config.php, restores everything and deletes itself.', 'doruva-migrate' ) )
 				) );
 			} ).catch( function ( e ) { out.hidden = false; out.textContent = ''; out.appendChild( alertBox( 'error', e.message ) ); } ).then( function () { gen.disabled = false; } );
 		} );

@@ -71,7 +71,7 @@ class Restore_Script {
 		$head .= "/**\n * Doruva Migrate emergency restore script.\n * Generated " . gmdate( 'Y-m-d H:i' ) . " UTC by Doruva Migrate " . DORUVA_MIG_VERSION . " (https://github.com/doruva/doruva-migrate).\n * Licensed GPL-2.0-or-later. Delete this file when you are done; it deletes itself after a successful restore.\n */\n\n";
 		$head .= "namespace Doruva\\Migrate;\n\n";
 		$head .= "define( 'DORUVA_MIG_STANDALONE', true );\n";
-		$head .= "if ( ! defined( 'ABSPATH' ) ) {\n\tdefine( 'ABSPATH', dirname( (string) realpath( (string) \$_SERVER['SCRIPT_FILENAME'] ) ) . '/' );\n}\n";
+		$head .= "if ( ! defined( 'ABSPATH' ) ) {\n\tdefine( 'ABSPATH', __DIR__ . '/' );\n}\n";
 		$head .= 'define( \'DORUVA_RESTORE_HASH\', ' . var_export( $hash, true ) . " );\n"; // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export
 		$head .= 'define( \'DORUVA_RESTORE_VERSION\', ' . var_export( DORUVA_MIG_VERSION, true ) . " );\n\n"; // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export
 

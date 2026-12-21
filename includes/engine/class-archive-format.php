@@ -104,7 +104,9 @@ class Archive_Format {
 			return false;
 		}
 		foreach ( explode( '/', $path ) as $part ) {
-			if ( '..' === $part || '' === $part ) {
+			// "." segments are rejected too: "core/./wp-config.php" must not slip past
+			// the protected-name checks that compare path segments.
+			if ( '..' === $part || '.' === $part || '' === $part ) {
 				return false;
 			}
 		}
