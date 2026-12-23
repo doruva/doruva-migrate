@@ -383,6 +383,9 @@ class Export_Job {
 	private static function stage_scan( Job $job, $deadline ) {
 		$list  = $job->dir() . '/files.txt';
 		$out   = fopen( $list, 'ab' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+		if ( ! $out ) {
+			throw new \RuntimeException( esc_html( __( 'Could not open the export file list.', 'doruva-migrate' ) ) );
+		}
 		$scan  = $job->data['scan'];
 		$roots = $job->data['roots'];
 		while ( $scan['stack'] && microtime( true ) < $deadline ) {
@@ -416,7 +419,11 @@ class Export_Job {
 					$scan['bytes'] += $size;
 				}
 			}
-			fwrite( $out, $buffer ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
+			$written = fwrite( $out, $buffer ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
+			if ( strlen( $buffer ) !== $written ) {
+				fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+				throw new \RuntimeException( esc_html( __( 'Could not write the export file list. The disk may be full.', 'doruva-migrate' ) ) );
+			}
 		}
 		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 		$job->data['scan']                = $scan;

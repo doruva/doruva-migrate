@@ -61,8 +61,11 @@ class Archive_Writer {
 		$verify = $key ? Crypto::verifier( $key ) : str_repeat( "\0", 32 );
 		$header = Archive_Format::MAGIC . chr( Archive_Format::VERSION ) . chr( $flags ) . $salt . $verify;
 		$header = str_pad( $header, Archive_Format::HEADER_SIZE, "\0" );
-		fwrite( $fh, $header ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
+		$written = fwrite( $fh, $header ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
 		fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+		if ( strlen( $header ) !== $written ) {
+			throw new \RuntimeException( 'Could not write the archive header. The disk may be full.' );
+		}
 
 		return array(
 			'path'      => $path,
